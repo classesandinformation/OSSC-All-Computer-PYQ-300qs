@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OSSC PYQ Computer Awareness | Classes and Information</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600&family=Orbitron:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0f0c1a;
+    --surface: #1a1530;
+    --card: #221e38;
+    --accent: #f7931e;
+    --accent2: #ffcc44;
+    --gold: #ffd700;
+    --teal: #00e5cc;
+    --text: #eee8ff;
+    --muted: #9989bb;
+    --correct: #22c55e;
+    --wrong: #ef4444;
+    --border: #3d3460;
+    --glow: 0 0 20px rgba(247,147,30,0.3);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Hind Siliguri',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+  body::before{
+    content:'';
+    position:fixed;inset:0;
+    background:radial-gradient(ellipse at 20% 20%, rgba(247,147,30,0.07) 0%, transparent 50%),
+               radial-gradient(ellipse at 80% 80%, rgba(0,229,204,0.07) 0%, transparent 50%);
+    pointer-events:none;z-index:0;
+  }
+
+  /* WATERMARK */
+  .watermark{
+    position:fixed;bottom:8px;right:10px;
+    font-family:'Rajdhani',sans-serif;
+    font-size:9px;letter-spacing:1px;
+    color:rgba(255,255,255,0.12);
+    z-index:9999;pointer-events:none;
+    text-transform:uppercase;
+  }
+
+  /* ── INFO PAGE ── */
+  #infoPage{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-height:100vh;padding:20px;position:relative;z-index:1;
+  }
+  .info-box{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    max-width:680px;width:100%;
+    padding:36px 28px;
+    box-shadow:0 0 40px rgba(247,147,30,0.15);
+    animation:fadeUp .7s ease;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+  .brand-header{
+    text-align:center;margin-bottom:24px;
+  }
+  .brand-icon{
+    font-size:52px;margin-bottom:8px;
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+  .brand-title{
+    font-family:'Orbitron',monospace;
+    font-size:clamp(14px,4vw,22px);
+    color:var(--accent);
+    letter-spacing:2px;
+    text-transform:uppercase;
+  }
+  .brand-sub{
+    font-size:12px;color:var(--muted);letter-spacing:1px;margin-top:4px;
+  }
+
+  .info-title{
+    font-family:'Rajdhani',sans-serif;
+    font-size:clamp(18px,5vw,26px);
+    font-weight:700;
+    color:var(--gold);
+    text-align:center;
+    border-bottom:2px solid var(--border);
+    padding-bottom:14px;margin-bottom:18px;
+    text-shadow:0 0 12px rgba(255,215,0,0.3);
+  }
+
+  .info-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;
+  }
+  @media(max-width:480px){.info-grid{grid-template-columns:1fr;}}
+  .info-chip{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;padding:10px 14px;
+    font-size:13px;
+  }
+  .info-chip .lbl{
+    font-size:10px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;
+    margin-bottom:3px;
+  }
+  .info-chip .val{
+    font-weight:600;color:var(--accent2);font-size:14px;
+  }
+
+  .exam-tags{
+    display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;
+  }
+  .tag{
+    background:rgba(247,147,30,0.12);
+    border:1px solid rgba(247,147,30,0.3);
+    border-radius:20px;
+    padding:4px 10px;font-size:11px;
+    color:var(--accent);font-weight:600;
+  }
+
+  .rules-box{
+    background:rgba(0,229,204,0.05);
+    border:1px solid rgba(0,229,204,0.2);
+    border-radius:10px;padding:14px;
+    margin-bottom:22px;
+  }
+  .rules-box h4{
+    font-family:'Rajdhani',sans-serif;
+    font-size:14px;font-weight:700;
+    color:var(--teal);margin-bottom:8px;letter-spacing:.5px;
+  }
+  .rules-box ul{
+    padding-left:16px;
+  }
+  .rules-box li{
+    font-size:12.5px;color:var(--muted);margin-bottom:5px;line-height:1.5;
+  }
+
+  /* Social media */
+  .social-row{
+    display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:22px;
+  }
+  .social-btn{
+    display:flex;align-items:center;gap:6px;
+    padding:7px 14px;border-radius:20px;
+    font-size:12px;font-weight:600;
+    text-decoration:none;
+    border:1px solid;
+    transition:all .2s;
+  }
+  .social-btn:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(0,0,0,0.4);}
+  .social-btn.wa{background:rgba(37,211,102,0.1);border-color:rgba(37,211,102,0.4);color:#25d366;}
+  .social-btn.yt{background:rgba(255,0,0,0.1);border-color:rgba(255,0,0,0.4);color:#ff4444;}
+  .social-btn.tg{background:rgba(0,136,204,0.1);border-color:rgba(0,136,204,0.4);color:#0088cc;}
+
+  .start-btn{
+    width:100%;padding:15px;
+    background:linear-gradient(135deg,#f7931e,#ffcc44);
+    border:none;border-radius:12px;
+    font-family:'Rajdhani',sans-serif;
+    font-size:18px;font-weight:700;
+    color:#0f0c1a;letter-spacing:1px;
+    cursor:pointer;
+    box-shadow:var(--glow);
+    transition:all .25s;
+  }
+  .start-btn:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(247,147,30,0.5);}
+  .start-btn:active{transform:translateY(0);}
+
+  /* ── QUIZ PAGE ── */
+  #quizPage{display:none;position:relative;z-index:1;min-height:100vh;padding:12px 12px 80px;}
+
+  /* Top Bar */
+  .top-bar{
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:10px 16px;
+    margin-bottom:14px;
+    flex-wrap:wrap;gap:8px;
+  }
+  .top-brand{
+    font-family:'Orbitron',monospace;
+    font-size:11px;color:var(--accent);letter-spacing:1px;
+  }
+  .timer-display{
+    font-family:'Orbitron',monospace;
+    font-size:18px;font-weight:900;
+    color:var(--gold);
+    background:rgba(255,215,0,0.08);
+    border:1px solid rgba(255,215,0,0.25);
+    padding:4px 14px;border-radius:8px;
+    letter-spacing:2px;
+    transition:color .3s;
+  }
+  .timer-display.warn{color:#f97316;border-color:rgba(249,115,22,0.4);}
+  .timer-display.danger{color:var(--wrong);border-color:rgba(239,68,68,0.5);animation:blink .5s infinite;}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.5}}
+
+  /* Progress */
+  .progress-bar{
+    height:5px;background:var(--border);border-radius:5px;margin-bottom:14px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    border-radius:5px;
+    transition:width .4s ease;
+  }
+  .progress-info{
+    display:flex;justify-content:space-between;
+    font-size:11px;color:var(--muted);
+    margin-bottom:10px;
+  }
+
+  /* Score chips */
+  .score-row{
+    display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;
+  }
+  .score-chip{
+    flex:1;min-width:70px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;padding:6px 10px;
+    text-align:center;font-size:11px;
+  }
+  .score-chip .sv{font-size:16px;font-weight:700;font-family:'Rajdhani',sans-serif;}
+  .score-chip.correct .sv{color:var(--correct);}
+  .score-chip.wrong .sv{color:var(--wrong);}
+  .score-chip.skip .sv{color:var(--muted);}
+  .score-chip.total .sv{color:var(--accent2);}
+
+  /* Question Card */
+  .q-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:20px;
+    margin-bottom:14px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.3);
+    animation:fadeIn .3s ease;
+  }
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .q-meta{
+    display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;
+  }
+  .q-num{
+    font-family:'Orbitron',monospace;
+    font-size:12px;color:var(--teal);
+    background:rgba(0,229,204,0.08);
+    border:1px solid rgba(0,229,204,0.2);
+    padding:2px 10px;border-radius:20px;
+  }
+  .q-topic{
+    font-size:10px;color:var(--muted);
+    background:rgba(255,255,255,0.04);
+    padding:2px 8px;border-radius:10px;
+  }
+  .q-text{
+    font-size:clamp(14px,3.5vw,16px);
+    line-height:1.65;
+    font-weight:500;
+    color:var(--text);
+  }
+
+  /* Options */
+  .options-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;
+  }
+  @media(max-width:500px){.options-grid{grid-template-columns:1fr;}}
+  .opt-btn{
+    background:var(--surface);
+    border:1.5px solid var(--border);
+    border-radius:10px;
+    padding:11px 14px;
+    color:var(--text);
+    font-size:13px;
+    font-family:'Hind Siliguri',sans-serif;
+    cursor:pointer;
+    text-align:left;
+    display:flex;align-items:flex-start;gap:9px;
+    transition:all .18s;
+    line-height:1.4;
+  }
+  .opt-btn:hover:not(:disabled){
+    border-color:var(--accent);
+    background:rgba(247,147,30,0.08);
+    transform:translateX(2px);
+  }
+  .opt-btn .opt-label{
+    font-family:'Orbitron',monospace;
+    font-size:10px;font-weight:700;
+    min-width:20px;color:var(--accent);
+    margin-top:1px;
+  }
+  .opt-btn.selected-correct{
+    border-color:var(--correct);
+    background:rgba(34,197,94,0.12);
+  }
+  .opt-btn.selected-wrong{
+    border-color:var(--wrong);
+    background:rgba(239,68,68,0.12);
+  }
+  .opt-btn.reveal-correct{
+    border-color:var(--correct);
+    background:rgba(34,197,94,0.08);
+  }
+  .opt-btn:disabled{cursor:not-allowed;}
+
+  /* Explanation */
+  .explanation-box{
+    background:rgba(0,229,204,0.06);
+    border:1px solid rgba(0,229,204,0.25);
+    border-radius:12px;
+    padding:14px;
+    margin-bottom:14px;
+    display:none;
+    animation:fadeIn .3s ease;
+  }
+  .explanation-box .expl-hdr{
+    font-family:'Rajdhani',sans-serif;
+    font-size:13px;font-weight:700;
+    color:var(--teal);
+    margin-bottom:6px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .explanation-box .expl-text{
+    font-size:13px;color:var(--muted);line-height:1.6;
+  }
+
+  /* Navigation */
+  .nav-row{
+    display:flex;gap:8px;margin-bottom:8px;
+  }
+  .nav-btn{
+    flex:1;padding:12px;
+    border-radius:10px;
+    font-family:'Rajdhani',sans-serif;
+    font-size:15px;font-weight:700;
+    cursor:pointer;
+    border:1.5px solid;
+    letter-spacing:.5px;
+    transition:all .2s;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .nav-btn.prev{
+    background:transparent;
+    border-color:var(--border);color:var(--muted);
+  }
+  .nav-btn.prev:hover{border-color:var(--accent);color:var(--accent);}
+  .nav-btn.next{
+    background:linear-gradient(135deg,rgba(247,147,30,0.15),rgba(255,204,68,0.15));
+    border-color:var(--accent);color:var(--accent2);
+  }
+  .nav-btn.next:hover{
+    background:linear-gradient(135deg,rgba(247,147,30,0.3),rgba(255,204,68,0.3));
+    box-shadow:0 0 15px rgba(247,147,30,0.3);
+  }
+  .submit-btn{
+    width:100%;padding:13px;
+    background:linear-gradient(135deg,#dc2626,#f97316);
+    border:none;border-radius:10px;
+    font-family:'Rajdhani',sans-serif;
+    font-size:16px;font-weight:700;
+    color:#fff;letter-spacing:1px;
+    cursor:pointer;
+    display:none;
+    transition:all .2s;
+    box-shadow:0 0 15px rgba(220,38,38,0.3);
+  }
+  .submit-btn:hover{transform:translateY(-1px);box-shadow:0 0 25px rgba(220,38,38,0.5);}
+
+  /* Question Palette */
+  .palette-wrap{
+    position:fixed;bottom:0;left:0;right:0;
+    z-index:100;
+    max-width:700px;margin:0 auto;
+  }
+  .palette-toggle{
+    display:flex;justify-content:center;align-items:center;gap:8px;
+    background:var(--card);
+    border-top:1px solid var(--border);
+    border-left:1px solid var(--border);
+    border-right:1px solid var(--border);
+    border-radius:14px 14px 0 0;
+    padding:7px;cursor:pointer;
+    font-family:'Rajdhani',sans-serif;
+    font-size:13px;color:var(--muted);
+    transition:color .2s;
+  }
+  .palette-toggle:hover{color:var(--accent);}
+  .palette-content{
+    background:var(--card);
+    border-top:1px solid var(--border);
+    padding:12px;
+    display:none;
+    max-height:200px;overflow-y:auto;
+  }
+  .palette-content.open{display:block;}
+  .palette-legend{
+    display:flex;gap:12px;margin-bottom:10px;flex-wrap:wrap;
+  }
+  .pl-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);}
+  .pl-dot{width:10px;height:10px;border-radius:3px;}
+  .pl-dot.unattempted{background:var(--surface);border:1px solid var(--border);}
+  .pl-dot.correct{background:var(--correct);}
+  .pl-dot.wrong{background:var(--wrong);}
+  .pl-dot.current{background:var(--accent);}
+  .palette-grid{
+    display:flex;flex-wrap:wrap;gap:5px;
+  }
+  .p-cell{
+    width:32px;height:32px;
+    border-radius:6px;
+    border:1px solid var(--border);
+    background:var(--surface);
+    font-size:11px;font-weight:700;
+    font-family:'Rajdhani',sans-serif;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--muted);
+    transition:all .15s;
+  }
+  .p-cell:hover{border-color:var(--accent);color:var(--accent);}
+  .p-cell.p-correct{background:rgba(34,197,94,0.2);border-color:var(--correct);color:var(--correct);}
+  .p-cell.p-wrong{background:rgba(239,68,68,0.2);border-color:var(--wrong);color:var(--wrong);}
+  .p-cell.p-current{background:rgba(247,147,30,0.2);border-color:var(--accent);color:var(--accent);}
+
+  /* ── RESULT PAGE ── */
+  #resultPage{
+    display:none;position:relative;z-index:1;
+    min-height:100vh;padding:20px;
+    display:none;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .result-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    max-width:600px;width:100%;
+    padding:30px 24px;
+    text-align:center;
+    box-shadow:0 0 40px rgba(247,147,30,0.15);
+    animation:fadeUp .6s ease;
+  }
+  .result-emoji{font-size:64px;margin-bottom:12px;}
+  .result-grade{
+    font-family:'Orbitron',monospace;
+    font-size:clamp(22px,6vw,38px);
+    font-weight:900;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    margin-bottom:6px;
+  }
+  .result-score-big{
+    font-family:'Rajdhani',sans-serif;
+    font-size:clamp(16px,4vw,22px);
+    color:var(--muted);margin-bottom:20px;
+  }
+  .result-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px;
+  }
+  .r-chip{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:12px;padding:12px 8px;
+  }
+  .r-chip .rv{
+    font-family:'Orbitron',monospace;
+    font-size:22px;font-weight:700;
+  }
+  .r-chip .rl{font-size:11px;color:var(--muted);margin-top:3px;}
+  .r-chip.rc .rv{color:var(--correct);}
+  .r-chip.rw .rv{color:var(--wrong);}
+  .r-chip.rs .rv{color:var(--muted);}
+
+  .result-msg{
+    font-size:13px;color:var(--muted);
+    background:var(--surface);
+    border-radius:10px;padding:12px;
+    margin-bottom:20px;line-height:1.6;
+  }
+  .retry-btn{
+    padding:14px 40px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    border:none;border-radius:12px;
+    font-family:'Rajdhani',sans-serif;
+    font-size:17px;font-weight:700;
+    color:#0f0c1a;cursor:pointer;
+    letter-spacing:1px;
+    box-shadow:var(--glow);
+    transition:all .2s;
+  }
+  .retry-btn:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(247,147,30,0.5);}
+
+  /* Social footer */
+  .social-footer{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+
+  /* Scrollbar */
+  ::-webkit-scrollbar{width:4px;}
+  ::-webkit-scrollbar-track{background:var(--surface);}
+  ::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+
+  .hidden{display:none!important;}
+</style>
+</head>
+<body>
+
+<div class="watermark">classes and information</div>
+
+<!-- ═══════════════ INFO PAGE ═══════════════ -->
+<div id="infoPage">
+  <div class="info-box">
+    <div class="brand-header">
+      <div class="brand-icon">🖥️</div>
+      <div class="brand-title">Classes and Information</div>
+      <div class="brand-sub">Odisha Competitive Exam Preparation</div>
+    </div>
+
+    <div class="info-title">📚 OSSC/OSSSC Computer Awareness<br/>Previous Year Questions (300 Qs)</div>
+
+    <div class="info-grid">
+      <div class="info-chip">
+        <div class="lbl">Total Questions</div>
+        <div class="val">300 Questions</div>
+      </div>
+      <div class="info-chip">
+        <div class="lbl">Subject</div>
+        <div class="val">Computer Awareness</div>
+      </div>
+      <div class="info-chip">
+        <div class="lbl">Correct Mark</div>
+        <div class="val">+1 per Answer</div>
+      </div>
+      <div class="info-chip">
+        <div class="lbl">Negative Marking</div>
+        <div class="val">No Negative Mark</div>
+      </div>
+      <div class="info-chip">
+        <div class="lbl">Time Limit</div>
+        <div class="val">60 Minutes</div>
+      </div>
+      <div class="info-chip">
+        <div class="lbl">Language</div>
+        <div class="val">English</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:7px;letter-spacing:.5px;text-transform:uppercase;">📋 Exams Covered (PYQs from)</div>
+      <div class="exam-tags">
+        <span class="tag">OSSC CGL 2022</span>
+        <span class="tag">OSSC CGL 2023</span>
+        <span class="tag">OSSC CGL 2024</span>
+        <span class="tag">OSSSC CRE-II</span>
+        <span class="tag">Accountant 2023</span>
+        <span class="tag">SPCL CGL 2022</span>
+        <span class="tag">CTS 2023</span>
+        <span class="tag">Amin 2023</span>
+        <span class="tag">CHAL 2022/23/24</span>
+        <span class="tag">Advantage 2023</span>
+        <span class="tag">RI/ARI/VAW/JA</span>
+        <span class="tag">Forest Guard</span>
+      </div>
+    </div>
+
+    <div class="rules-box">
+      <h4>📌 Instructions</h4>
+      <ul>
+        <li>All questions are from previous OSSC/OSSSC examinations.</li>
+        <li>Select an option to see the correct answer and explanation immediately.</li>
+        <li>Use the Question Palette (bottom) to jump between questions.</li>
+        <li>Timer auto-submits at 0 — attempt all questions before time ends.</li>
+        <li>Your score report will appear after submission.</li>
+        <li>No negative marking in this practice test.</li>
+      </ul>
+    </div>
+
+    <div class="social-row">
+      <a href="https://whatsapp.com/channel/0029Va4PJBq5Ejy7GkkrGf0C" target="_blank" class="social-btn wa">
+        <span>📱</span> WhatsApp Channel
+      </a>
+      <a href="https://youtube.com/@classesandinformation?si=kH-zWY3T2y0252N7" target="_blank" class="social-btn yt">
+        <span>▶️</span> YouTube
+      </a>
+      <a href="https://t.me/Classes_and_information" target="_blank" class="social-btn tg">
+        <span>✈️</span> Telegram
+      </a>
+    </div>
+
+    <button class="start-btn" onclick="startQuiz()">🚀 START QUIZ NOW</button>
+  </div>
+</div>
+
+<!-- ═══════════════ QUIZ PAGE ═══════════════ -->
+<div id="quizPage" style="display:none;">
+  <div style="max-width:700px;margin:0 auto;">
+
+    <div class="top-bar">
+      <div class="top-brand">🖥️ OSSC COMPUTER PYQ</div>
+      <div class="timer-display" id="timerDisplay">60:00</div>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <div class="progress-info">
+      <span id="progressText">Question 1 of 300</span>
+      <span id="attemptedText">Attempted: 0</span>
+    </div>
+
+    <div class="score-row">
+      <div class="score-chip correct"><div class="sv" id="scoreCorrect">0</div><div>Correct</div></div>
+      <div class="score-chip wrong"><div class="sv" id="scoreWrong">0</div><div>Wrong</div></div>
+      <div class="score-chip skip"><div class="sv" id="scoreSkip">0</div><div>Skipped</div></div>
+      <div class="score-chip total"><div class="sv" id="scoreTotal">0</div><div>Score</div></div>
+    </div>
+
+    <div class="q-card" id="questionCard">
+      <div class="q-meta">
+        <span class="q-num" id="qNum">Q 1</span>
+        <span class="q-topic" id="qTopic">Computer Basics</span>
+      </div>
+      <div class="q-text" id="qText">Loading...</div>
+    </div>
+
+    <div class="options-grid" id="optionsGrid"></div>
+
+    <div class="explanation-box" id="explanationBox">
+      <div class="expl-hdr">💡 Explanation</div>
+      <div class="expl-text" id="explanationText"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="nav-btn prev" onclick="navigate(-1)">◀ Previous</button>
+      <button class="nav-btn next" onclick="navigate(1)">Next ▶</button>
+    </div>
+    <button class="submit-btn" id="submitBtn" onclick="submitQuiz()">🏁 SUBMIT QUIZ</button>
+
+    <div style="height:80px;"></div>
+  </div>
+
+  <!-- Palette -->
+  <div class="palette-wrap">
+    <div class="palette-toggle" onclick="togglePalette()">
+      <span id="paletteArrow">▲</span>
+      <span>Question Palette</span>
+      <span style="font-size:10px;color:var(--accent);" id="paletteCount">0/300 Done</span>
+    </div>
+    <div class="palette-content" id="paletteContent">
+      <div class="palette-legend">
+        <div class="pl-item"><div class="pl-dot current"></div>Current</div>
+        <div class="pl-item"><div class="pl-dot correct"></div>Correct</div>
+        <div class="pl-item"><div class="pl-dot wrong"></div>Wrong</div>
+        <div class="pl-item"><div class="pl-dot unattempted"></div>Not Attempted</div>
+      </div>
+      <div class="palette-grid" id="paletteGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ RESULT PAGE ═══════════════ -->
+<div id="resultPage" style="display:none;padding:20px;min-height:100vh;display:none;align-items:center;justify-content:center;flex-direction:column;">
+  <div class="result-card" id="resultCard">
+    <div class="result-emoji" id="resultEmoji">🏆</div>
+    <div class="result-grade" id="resultGrade">EXCELLENT!</div>
+    <div class="result-score-big" id="resultScoreBig">Your Score: 0/300</div>
+    <div class="result-grid">
+      <div class="r-chip rc"><div class="rv" id="rCorrect">0</div><div class="rl">Correct</div></div>
+      <div class="r-chip rw"><div class="rv" id="rWrong">0</div><div class="rl">Wrong</div></div>
+      <div class="r-chip rs"><div class="rv" id="rSkip">0</div><div class="rl">Skipped</div></div>
+    </div>
+    <div class="result-msg" id="resultMsg">Great effort! Keep practicing.</div>
+    <button class="retry-btn" onclick="retryQuiz()">🔄 Retry Quiz</button>
+    <div class="social-footer">
+      <a href="https://whatsapp.com/channel/0029Va4PJBq5Ejy7GkkrGf0C" target="_blank" class="social-btn wa" style="font-size:11px;">📱 WhatsApp</a>
+      <a href="https://youtube.com/@classesandinformation?si=kH-zWY3T2y0252N7" target="_blank" class="social-btn yt" style="font-size:11px;">▶️ YouTube</a>
+      <a href="https://t.me/Classes_and_information" target="_blank" class="social-btn tg" style="font-size:11px;">✈️ Telegram</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// QUESTION BANK — 300 OSSC PYQ QUESTIONS
+// ══════════════════════════════════════════
+const questions = [
+  {q:"Which of the following addresses is generated by the CPU?",opts:["Physical Address","Logical Address","Absolute Address","Symbolic Address"],ans:1,expl:"The CPU generates Logical (Virtual) addresses. The Memory Management Unit (MMU) translates these logical addresses into physical addresses in RAM.",topic:"Memory"},
+  {q:"Which of the following is a non-volatile secondary storage device?",opts:["RAM","Cache Memory","Hard Drive","Register"],ans:2,expl:"Hard Drive is non-volatile secondary storage — it retains data even when power is turned off, unlike RAM, Cache, and Registers which lose data when power is off.",topic:"Storage"},
+  {q:"RAID stands for:",opts:["Random Array of Independent Disks","Redundant Array of Independent Disks","Redundant Array of Interconnected Devices","Random Access of Independent Disks"],ans:1,expl:"RAID = Redundant Array of Independent Disks. It is a data storage virtualization technology that combines multiple disk drives for redundancy, performance, or both.",topic:"Storage"},
+  {q:"Which of the following is used in Main Memory?",opts:["Static RAM","Dynamic RAM","Flash Memory","Cache Memory"],ans:1,expl:"Dynamic RAM (DRAM) is used in Main Memory because it is cheaper and has higher density than SRAM. It needs to be refreshed periodically to retain data.",topic:"Memory"},
+  {q:"Which protocol is used for transferring email messages from one machine to another?",opts:["FTP","HTTP","SMTP","POP3"],ans:2,expl:"SMTP (Simple Mail Transfer Protocol) is used for transferring email messages between servers. POP3/IMAP are used for receiving email at the client side.",topic:"Networking"},
+  {q:"Which component provides internal storage to the CPU?",opts:["Cache Memory","RAM","Register","Hard Disk"],ans:2,expl:"Registers are small, fast storage locations inside the CPU itself. They hold data, instructions, and addresses currently being processed by the CPU.",topic:"Hardware"},
+  {q:"A Hard Drive can be directly connected to a PC via which interface?",opts:["USB","HDMI","SCSI (Small Computer System Interface)","VGA"],ans:2,expl:"SCSI (Small Computer System Interface) is a standard for connecting and transferring data between computers and peripherals including hard disk drives.",topic:"Hardware"},
+  {q:"Which shortcut key shows the properties of a selected file?",opts:["Ctrl + Enter","Alt + F4","Alt + Enter","Shift + Enter"],ans:2,expl:"Alt + Enter opens the Properties dialog box of a selected file or folder in Windows, showing details like file size, type, and attributes.",topic:"Shortcuts"},
+  {q:"What is the full form of URL?",opts:["Universal Reference Locator","Uniform Resource Locator","Unified Resource Link","Universal Resource Link"],ans:1,expl:"URL = Uniform Resource Locator. It is the address of a specific webpage or file on the internet, e.g., https://www.google.com.",topic:"Internet"},
+  {q:"CISC stands for:",opts:["Complex Instruction Set Computer","Common Instruction Set Computer","Complex Integrated System Computer","Central Instruction Set Computer"],ans:0,expl:"CISC = Complex Instruction Set Computer. It is a CPU design where single instructions can perform several operations, used in x86 architecture.",topic:"Hardware"},
+  {q:"MAR stands for:",opts:["Memory Access Register","Memory Arithmetic Register","Memory Address Register","Main Address Register"],ans:2,expl:"MAR = Memory Address Register. It holds the address of the memory location that is to be read from or written to by the CPU.",topic:"Hardware"},
+  {q:"Which of the following uniquely identifies a record in a database?",opts:["Foreign Key","Candidate Key","Super Key","Primary Key"],ans:2,expl:"A Super Key is a set of one or more attributes that can uniquely identify a record in a table. Note: Primary Key is a minimal Super Key.",topic:"Database"},
+  {q:"OSI stands for:",opts:["Open System Interface","Open Standard Interconnection","Open System Interconnection","Organized System Interface"],ans:2,expl:"OSI = Open System Interconnection. It is a conceptual framework with 7 layers (Physical, Data Link, Network, Transport, Session, Presentation, Application) for how networks communicate.",topic:"Networking"},
+  {q:"CD-ROM stands for:",opts:["Compact Disk Read Only Memory","Compact Disk Random Only Memory","Central Disk Read Only Memory","Compact Data Read Only Memory"],ans:0,expl:"CD-ROM = Compact Disk Read Only Memory. Data on a CD-ROM is written once by the manufacturer and can only be read, not modified.",topic:"Storage"},
+  {q:"Which of the following prevents external unauthorized access to a system?",opts:["Antivirus","Encryption","Firewall","VPN"],ans:2,expl:"A Firewall is a network security device that monitors and controls incoming and outgoing network traffic based on predetermined security rules to prevent unauthorized access.",topic:"Security"},
+  {q:"What was the first mechanical calculator?",opts:["ENIAC","Analytical Engine","Abacus","Pascaline"],ans:2,expl:"The Abacus is considered the first mechanical calculating device, used for arithmetic operations. It originated thousands of years ago in ancient civilizations.",topic:"History"},
+  {q:"Which of the following is the smallest unit of data?",opts:["Byte","Nibble","Kilobyte","Bit"],ans:3,expl:"A Bit (Binary Digit) is the smallest unit of data in computing. It can only hold a value of 0 or 1. 8 bits = 1 Byte.",topic:"Fundamentals"},
+  {q:"Which computer language is written in binary code only?",opts:["Assembly Language","High-level Language","Machine Language","Compiler Language"],ans:2,expl:"Machine Language consists of binary instructions (0s and 1s) that the computer's CPU can directly understand and execute without any translation.",topic:"Programming"},
+  {q:"Which shortcut key is used to switch between open programs in Windows?",opts:["Ctrl + Tab","Ctrl + Alt + Del","Alt + Tab","Windows + D"],ans:2,expl:"Alt + Tab allows you to switch between currently open programs/windows in Windows. Hold Alt and press Tab repeatedly to cycle through open applications.",topic:"Shortcuts"},
+  {q:"In email communication, CC stands for:",opts:["Current Copy","Carbon Copy","Confirmed Copy","Central Copy"],ans:1,expl:"CC = Carbon Copy. It allows sending an email to additional recipients besides the primary recipient. All recipients can see who received the CC.",topic:"Internet"},
+  {q:"Verification of a login name and password is known as:",opts:["Authorization","Encryption","Authentication","Validation"],ans:2,expl:"Authentication is the process of verifying the identity of a user, typically through a username and password combination, before granting access to a system.",topic:"Security"},
+  {q:"Which technique is used for verifying the integrity of a message?",opts:["Encryption","Firewall","Digital Signature","VPN"],ans:2,expl:"A Digital Signature is a cryptographic technique used to verify the authenticity and integrity of a message, ensuring it has not been tampered with.",topic:"Security"},
+  {q:"SEO stands for:",opts:["Social Engine Optimization","Search Engine Organization","Search Engine Optimization","System Engine Optimization"],ans:2,expl:"SEO = Search Engine Optimization. It is the process of improving a website's visibility on search engines like Google to increase organic (non-paid) traffic.",topic:"Internet"},
+  {q:"What is required to boot a computer?",opts:["Antivirus Software","Microsoft Word","Operating System","Web Browser"],ans:2,expl:"An Operating System (OS) is required to boot a computer. During booting, the OS is loaded from storage into RAM, enabling the computer to function.",topic:"OS"},
+  {q:"What enables your computer to connect to other computers in a network?",opts:["Sound Card","Graphics Card","Network Interface Card (NIC)","Video Card"],ans:2,expl:"A Network Interface Card (NIC) is a hardware component that enables a computer to connect to a network. It provides a physical connection to the network medium.",topic:"Hardware"},
+  {q:"What is Gutter Margin in MS Word?",opts:["Margin at the top of the page","Margin between columns","Margin added to the binding side of the page","Margin at the bottom of the page"],ans:2,expl:"Gutter Margin is extra space added to the side of the page that will be bound or stapled. It prevents text from being hidden in the binding.",topic:"MS Word"},
+  {q:"Restarting a system that is already powered on is called:",opts:["Cold Booting","Hard Booting","Warm Booting","Soft Booting"],ans:2,expl:"Warm Booting (Soft Reboot) is restarting a computer while it is already powered on, using Ctrl+Alt+Del or the Restart option. Cold Booting is starting from a powered-off state.",topic:"OS"},
+  {q:"All formulas in MS Excel must begin with:",opts:["Plus sign (+)","Hash symbol (#)","Equal sign (=)","Minus sign (-)"],ans:2,expl:"In MS Excel, all formulas must begin with the Equal sign (=). This tells Excel to treat the entry as a formula, not text. Example: =SUM(A1:A10).",topic:"MS Excel"},
+  {q:"The process of erasing a disk and preparing it for use is called:",opts:["Partitioning","Defragmenting","Scanning","Formatting"],ans:3,expl:"Formatting is the process of preparing a storage device (disk) for use by erasing all data and setting up a file system (like NTFS or FAT32).",topic:"Storage"},
+  {q:"Copying the same data to multiple spaces in memory is called:",opts:["Data Mining","Data Warehousing","Data Redundancy","Data Fragmentation"],ans:2,expl:"Data Redundancy refers to storing duplicate copies of the same data in multiple locations. While it wastes space, it can provide backup/reliability in some cases.",topic:"Database"},
+  {q:"In Excel, how is a range from B1 through E5 denoted?",opts:["B1-E5","B1 to E5","B1:E5","B1,E5"],ans:2,expl:"In MS Excel, a colon (:) is used to define a range. B1:E5 means all cells from B1 to E5, covering rows 1-5 and columns B-E.",topic:"MS Excel"},
+  {q:"Where can you change the name of a user account in Windows?",opts:["Device Manager","Task Manager","Control Panel","System Properties"],ans:2,expl:"In Windows, you can change the user account name through Control Panel → User Accounts → Change your account name.",topic:"OS"},
+  {q:"Which of the following is considered a direct entry input device?",opts:["Keyboard","Joystick","Optical Scanner","Microphone"],ans:2,expl:"Optical Scanner is a direct-entry input device that reads data directly from a document without requiring manual keying. Light Pen and Mouse are also considered direct entry devices.",topic:"Hardware"},
+  {q:"What is the maximum number of columns that can be inserted in a MS Word table?",opts:["32","43","63","75"],ans:2,expl:"MS Word allows a maximum of 63 columns in a table. This is the built-in limit for the table column count in Microsoft Word.",topic:"MS Word"},
+  {q:"Which function key opens the Help window in MS Windows?",opts:["F2","F1","F4","F5"],ans:1,expl:"F1 is the universal Help key in most Windows applications. Pressing F1 opens the Help and Support window or context-sensitive help.",topic:"Shortcuts"},
+  {q:"What is the shortcut key for Find and Replace dialog box in MS Word?",opts:["Ctrl + F","Ctrl + R","Ctrl + G","Ctrl + H"],ans:3,expl:"Ctrl + H opens the Find and Replace dialog box in MS Word and Excel. Ctrl + F opens only the Find dialog.",topic:"Shortcuts"},
+  {q:"Which shortcut key is used to split a table in MS Word?",opts:["Ctrl + Alt + Enter","Ctrl + Enter","Ctrl + Shift + Enter","Alt + Shift + Enter"],ans:2,expl:"Ctrl + Shift + Enter splits a table at the cursor position in MS Word, inserting a paragraph before the selected row and creating two separate tables.",topic:"MS Word"},
+  {q:"Which feature is used to apply motion effects to slides in PowerPoint?",opts:["Transition Scheme","Slide Design","Animation Scheme","Slide Template"],ans:2,expl:"Animation Scheme in PowerPoint applies motion effects to individual slide elements (text, images, etc.). Transitions are effects between slides, while animations are within a slide.",topic:"MS PowerPoint"},
+  {q:"What is the shortcut key to 'Fill Down' in a selection in MS Excel?",opts:["Ctrl + F","Ctrl + D","Ctrl + G","Ctrl + R"],ans:1,expl:"Ctrl + D fills down — it copies the content and format of the topmost cell in a selection to all cells below it within the selection.",topic:"MS Excel"},
+  {q:"Which menu option is used to split a window into two in Excel?",opts:["Home → Cells → Split","Insert → Window → Split","View → Window → Split","Data → Window → Split"],ans:2,expl:"In MS Excel, to split a window: View tab → Window group → Split. This divides the spreadsheet into separate panes for viewing.",topic:"MS Excel"},
+  {q:"The division of memory space into blocks of various sizes is called:",opts:["Paging","Fragmentation","Partitioning","Segmentation"],ans:3,expl:"Segmentation divides memory into variable-sized segments based on logical divisions of a program (like code, stack, data). Paging uses fixed-size blocks.",topic:"Memory"},
+  {q:"HTTP is a protocol of which layer of the OSI model?",opts:["Transport Layer","Network Layer","Application Layer","Session Layer"],ans:2,expl:"HTTP (HyperText Transfer Protocol) operates at the Application Layer (Layer 7) of the OSI model. It is the foundation of data communication on the World Wide Web.",topic:"Networking"},
+  {q:"A data communication system within a building or campus is:",opts:["MAN","WAN","PAN","LAN"],ans:3,expl:"LAN (Local Area Network) covers a small geographical area like a building, office, or campus. MAN covers a city, WAN covers larger areas globally.",topic:"Networking"},
+  {q:"Which device forwards packets between different networks?",opts:["Switch","Hub","Bridge","Router"],ans:3,expl:"A Router is a networking device that forwards data packets between computer networks. It determines the best path for data to travel across networks using routing tables.",topic:"Networking"},
+  {q:"HTTPS stands for:",opts:["HyperText Transfer Protocol Standard","HyperText Transfer Protocol Secure","Hyperlink Transfer Protocol Secure","HyperText Transfer Protocol System"],ans:1,expl:"HTTPS = HyperText Transfer Protocol Secure. It is the secure version of HTTP, using SSL/TLS encryption to protect data transmitted between a browser and a server.",topic:"Internet"},
+  {q:"How many bits are there in a Hexadecimal digit (code)?",opts:["2 bits","8 bits","4 bits","16 bits"],ans:2,expl:"One Hexadecimal digit represents 4 bits (a nibble). Since hex has 16 values (0-9, A-F), it requires 4 binary digits (2⁴ = 16).",topic:"Fundamentals"},
+  {q:"Which function key displays the 'Save As' dialog box?",opts:["F10","F11","F9","F12"],ans:3,expl:"F12 opens the 'Save As' dialog box in most Microsoft Office applications, allowing you to save a document with a new name or format.",topic:"Shortcuts"},
+  {q:"Which of the following is the highest unit of storage?",opts:["Exabyte","Zettabyte","Petabyte","Yottabyte"],ans:3,expl:"Yottabyte is the largest standard unit of digital storage. Order: Bit → Byte → KB → MB → GB → TB → PB → EB → ZB → YB.",topic:"Fundamentals"},
+  {q:"Which mouse technique is used to access properties of an object?",opts:["Left-click","Double-click","Scroll-click","Right-click"],ans:3,expl:"Right-clicking on an object (file, folder, desktop) opens a context menu with options including Properties, which shows details about the selected item.",topic:"Fundamentals"},
+  {q:"Which memory has the shortest access time?",opts:["Hard Disk","RAM","Cache Memory","ROM"],ans:2,expl:"Cache Memory has the shortest access time because it is located closest to the CPU. Access time: Cache < RAM < ROM < Hard Disk.",topic:"Memory"},
+  {q:"Where is the BIOS stored?",opts:["RAM","Hard Disk","Cache","ROM"],ans:3,expl:"BIOS (Basic Input Output System) is stored in ROM (Read-Only Memory) on the motherboard. It initializes hardware during booting before the OS loads.",topic:"Hardware"},
+  {q:"What is the size of an IPv6 address?",opts:["32 bits","64 bits","96 bits","128 bits"],ans:3,expl:"IPv6 addresses are 128 bits long, written as 8 groups of 4 hexadecimal digits. IPv4 addresses are only 32 bits long, allowing ~4.3 billion addresses.",topic:"Networking"},
+  {q:"Windows Explorer is an example of a:",opts:["Web Browser","System Software","File Manager","Application Software"],ans:2,expl:"Windows Explorer (File Explorer in Windows 10/11) is a file management application/utility that allows users to browse and manage files and folders on a computer.",topic:"OS"},
+  {q:"Applications that combine text, sound, graphics, animation, and video are called:",opts:["Database Software","Hypermedia","Multimedia","Graphics Software"],ans:2,expl:"Multimedia refers to content that uses a combination of text, audio, images, animation, and video. Examples include presentations, games, and educational software.",topic:"Fundamentals"},
+  {q:"What is the default page orientation in MS Word?",opts:["Landscape","Custom","Square","Portrait"],ans:3,expl:"Portrait (vertical) is the default page orientation in MS Word, where the height of the page is greater than its width. Landscape is wider than tall.",topic:"MS Word"},
+  {q:"A website designed to look exactly like a real one in order to steal user data is called:",opts:["Spyware","Ransomware","Phishing site","Trojan"],ans:2,expl:"A Phishing site is a fraudulent website that mimics a legitimate website to trick users into providing sensitive information like passwords and credit card numbers.",topic:"Security"},
+  {q:"When data is found in Cache memory (instead of RAM), it is called a:",opts:["Cache Miss","Cache Error","Cache Fault","Cache Hit"],ans:3,expl:"A Cache Hit occurs when the CPU finds the required data in cache memory. A Cache Miss occurs when data is not in cache and must be fetched from RAM.",topic:"Memory"},
+  {q:"Which software translates mnemonic code into machine language?",opts:["Compiler","Interpreter","Linker","Assembler"],ans:3,expl:"An Assembler converts Assembly language (mnemonic codes like MOV, ADD) into Machine language (binary code). A Compiler translates high-level languages.",topic:"Programming"},
+  {q:"USB stands for:",opts:["Universal System Bus","Unified Serial Bus","Universal Serial Bus","United Serial Bridge"],ans:2,expl:"USB = Universal Serial Bus. It is a standard for connecting peripherals (like keyboards, mice, flash drives) to computers, providing data transfer and power supply.",topic:"Hardware"},
+  {q:"Which key stops a slideshow in PowerPoint?",opts:["Enter","Space","F5","Escape (Esc)"],ans:3,expl:"The Escape (Esc) key stops/ends a slideshow in PowerPoint. F5 starts the slideshow from the beginning, Shift+F5 starts from the current slide.",topic:"MS PowerPoint"},
+  {q:"Computer monitor is also known as:",opts:["CPU","VDU (Visual Display Unit)","GPU","CRT"],ans:1,expl:"A computer monitor is also called VDU (Visual Display Unit). It is an output device that displays visual information from the computer.",topic:"Hardware"},
+  {q:"MICR stands for:",opts:["Magnetic Input Character Reader","Magnetic Ink Character Recognition","Magnetic Integrated Character Reader","Manual Ink Character Recognition"],ans:1,expl:"MICR = Magnetic Ink Character Recognition. It is used by banks to read characters printed in magnetic ink on cheques for fast and accurate processing.",topic:"Hardware"},
+  {q:"Which service allows you to log in to a remote computer over a network?",opts:["FTP","SMTP","HTTP","Telnet"],ans:3,expl:"Telnet is a network protocol that allows remote login and command-line access to another computer over a TCP/IP network. SSH is the secure alternative.",topic:"Networking"},
+  {q:"Unsolicited commercial emails sent in bulk are called:",opts:["Virus","Phishing","Spam","Malware"],ans:2,expl:"Spam refers to unsolicited bulk emails, usually commercial in nature, sent to many recipients without their consent. Email filters help detect and move spam to junk folders.",topic:"Internet"},
+  {q:"What is an example of an optical disc storage device?",opts:["USB Flash Drive","Hard Disk Drive","SSD","DVD"],ans:3,expl:"DVD (Digital Versatile Disc) is an optical storage device that uses laser beams to read and write data. CD, Blu-ray are also optical discs.",topic:"Storage"},
+  {q:"Where is RAM (Random Access Memory) physically located?",opts:["Inside the CPU","On a PCIe Card","On the Motherboard","Inside the Hard Drive"],ans:2,expl:"RAM modules (DIMMs) are physically installed on the motherboard via dedicated memory slots. RAM is the computer's main working memory.",topic:"Hardware"},
+  {q:"Which protocol moves files between computers over a network?",opts:["SMTP","HTTP","FTP (File Transfer Protocol)","IMAP"],ans:2,expl:"FTP (File Transfer Protocol) is a network protocol used to transfer files between a client and server. It operates on ports 20 and 21.",topic:"Networking"},
+  {q:"What security protocol is used for Wi-Fi networks?",opts:["HTTP","FTP","WPA2","SSH"],ans:2,expl:"WPA2 (Wi-Fi Protected Access 2) is the most common security protocol for wireless networks. It uses AES encryption to protect wireless communications.",topic:"Security"},
+  {q:"Pretty Good Privacy (PGP) is used in:",opts:["File Compression","Web Browsing","Email Security","Database Security"],ans:2,expl:"PGP (Pretty Good Privacy) is an encryption program used for securing emails. It uses public-key cryptography to provide privacy and authentication.",topic:"Security"},
+  {q:"A network of compromised computers controlled by a hacker is known as:",opts:["Intranet","Firewall","Spyware","Botnet"],ans:3,expl:"A Botnet is a network of internet-connected devices infected by malware and controlled remotely by a hacker (bot-herder) to perform malicious activities.",topic:"Security"},
+  {q:"When you cut or copy information, it is placed in the:",opts:["Hard Drive","Register","RAM","Clipboard"],ans:3,expl:"The Clipboard is a temporary storage area in memory that holds cut or copied content. The content remains until something new is cut/copied or the computer is shut down.",topic:"OS"},
+  {q:"The main (top-level) folder on a storage device is called the:",opts:["Home Directory","System Folder","Root Directory","Boot Folder"],ans:2,expl:"The Root Directory is the top-level directory in a file system hierarchy, from which all other directories branch. In Windows it is C:\\ and in Linux it is /.",topic:"OS"},
+  {q:"A personal log or journal published on the web is called a:",opts:["Website","Forum","Wiki","Blog"],ans:3,expl:"A Blog (short for weblog) is a regularly updated website or web page written in an informal or conversational style, typically by an individual.",topic:"Internet"},
+  {q:"A server on the internet is also known as a:",opts:["Client","Node","Router","Host"],ans:3,expl:"A Host is any computer connected to a network that provides services to other computers. Internet servers are commonly referred to as hosts.",topic:"Networking"},
+  {q:"Which keys are called Modifier keys on a keyboard?",opts:["Function Keys","Arrow Keys","Ctrl, Shift, Alt","Number Keys"],ans:2,expl:"Modifier keys (Ctrl, Shift, Alt) modify the function of other keys when pressed simultaneously. They don't produce a character on their own.",topic:"Hardware"},
+  {q:"To select an entire row in MS Excel, use:",opts:["Ctrl + Space","Alt + Space","Ctrl + Shift","Shift + Space"],ans:3,expl:"Shift + Space selects the entire row of the active cell in MS Excel. Ctrl + Space selects the entire column.",topic:"MS Excel"},
+  {q:"To select an entire column in MS Excel, use:",opts:["Shift + Space","Alt + Space","Ctrl + Space","Ctrl + Shift"],ans:2,expl:"Ctrl + Space selects the entire column of the active cell in MS Excel. Shift + Space selects the entire row.",topic:"MS Excel"},
+  {q:"What is the file extension of PowerPoint files in Microsoft Office 2007 and later?",opts:[".ppt",".pps",".ppx",".pptx"],ans:3,expl:"Starting with Office 2007, PowerPoint files use the .pptx extension (XML-based format). Older versions used .ppt. .ppsx is for slideshows.",topic:"MS PowerPoint"},
+  {q:"To move to the beginning of a line of text, press:",opts:["Ctrl + Left Arrow","Page Up","Home key","Ctrl + Home"],ans:2,expl:"The Home key moves the cursor to the beginning of the current line. Ctrl + Home moves to the very beginning of the document.",topic:"Shortcuts"},
+  {q:"PDF stands for:",opts:["Portable Display Format","Personal Document Format","Portable Data File","Portable Document Format"],ans:3,expl:"PDF = Portable Document Format. It was developed by Adobe and is used to present documents in a manner independent of application software, hardware, and OS.",topic:"Fundamentals"},
+  {q:"Date and time are displayed on the desktop at the:",opts:["Start Menu","Quick Launch Bar","Desktop Icons","Taskbar"],ans:3,expl:"In Windows, the date and time are displayed in the Notification Area (System Tray) at the right end of the Taskbar at the bottom of the screen.",topic:"OS"},
+  {q:"In MS Word, Ctrl + Q is used to:",opts:["Quit the application","Insert a Quote","Quick Save","Remove Paragraph Formatting"],ans:3,expl:"Ctrl + Q in MS Word removes paragraph formatting (like indentation and spacing) from the selected paragraph, reverting it to the default paragraph style.",topic:"MS Word"},
+  {q:"Which shortcut key is used for Undo?",opts:["Ctrl + Y","Ctrl + X","Ctrl + Z","Ctrl + R"],ans:2,expl:"Ctrl + Z is the universal Undo shortcut in Windows applications. It reverses the last action taken. Ctrl + Y is for Redo.",topic:"Shortcuts"},
+  {q:"Thesaurus tool in MS Word is used for:",opts:["Checking Grammar","Finding Synonyms and Antonyms","Spell Check","Word Count"],ans:1,expl:"The Thesaurus in MS Word provides synonyms (words with similar meanings) and antonyms (words with opposite meanings) for a selected word. Access via Review → Thesaurus or Shift+F7.",topic:"MS Word"},
+  {q:"The small black square in the lower-right corner of an active cell in Excel is called:",opts:["Cell Handle","Copy Tool","Fill Handle","Drag Indicator"],ans:2,expl:"The Fill Handle is the small black square at the bottom-right of the active cell. Dragging it copies the cell content or auto-fills a series (like dates or numbers).",topic:"MS Excel"},
+  {q:"To hold rows and columns in place while scrolling in Excel, use:",opts:["Split Panes","Lock Cells","Protect Sheet","Freeze Panes"],ans:3,expl:"Freeze Panes (View → Freeze Panes) locks specific rows and/or columns in place so they remain visible when you scroll through the rest of the worksheet.",topic:"MS Excel"},
+  {q:"The very first cell in an Excel worksheet is labeled as:",opts:["A0","1A","1:A","A1"],ans:3,expl:"A1 is the first cell in an Excel worksheet, located at the intersection of column A and row 1. It is the default active cell when you open a new worksheet.",topic:"MS Excel"},
+  {q:"To show a PowerPoint presentation continuously in a loop, use:",opts:["Slide Transition → Loop","Animation → Repeat","Set Up Show → Loop continuously until 'Esc'","View → Continuous"],ans:2,expl:"In PowerPoint, go to Slide Show → Set Up Show and check 'Loop continuously until Esc'. This makes the presentation repeat automatically.",topic:"MS PowerPoint"},
+  {q:"In MS Access, which option is used to delete all related records automatically when a parent record is deleted?",opts:["Cascade Update","Referential Integrity","Cascade Delete","Auto Delete"],ans:2,expl:"Cascade Delete automatically deletes all related records in child tables when a parent record is deleted, maintaining referential integrity in a relational database.",topic:"MS Access"},
+  {q:"DNS stands for:",opts:["Dynamic Name System","Domain Network Service","Data Name System","Domain Name System"],ans:3,expl:"DNS = Domain Name System. It translates human-readable domain names (like www.google.com) into IP addresses that computers use to identify each other.",topic:"Networking"},
+  {q:"What is the effect of pressing Ctrl + = in MS Word?",opts:["Superscript","Strikethrough","Underline","Subscript"],ans:3,expl:"Ctrl + = applies subscript formatting in MS Word, making selected text appear below the baseline, like H₂O. Ctrl + Shift + = or Ctrl + Shift + + applies superscript.",topic:"MS Word"},
+  {q:"What is the effect of pressing Ctrl + Shift + + in MS Word?",opts:["Subscript","Bold","Superscript","Increase Font Size"],ans:2,expl:"Ctrl + Shift + + (or Ctrl + Shift + =) applies superscript formatting in MS Word, making selected text appear above the baseline, like x².",topic:"MS Word"},
+  {q:"Which protocol assigns IP addresses dynamically to devices on a network?",opts:["DNS","SMTP","FTP","DHCP"],ans:3,expl:"DHCP (Dynamic Host Configuration Protocol) automatically assigns IP addresses and other network configuration parameters to devices on a network.",topic:"Networking"},
+  {q:"Which type of cable can transmit data at the highest speed?",opts:["Coaxial Cable","Twisted Pair Cable","Optical Fiber Cable","UTP Cable"],ans:2,expl:"Optical Fiber Cable transmits data as pulses of light and can achieve speeds of hundreds of Gbps with very low signal loss over long distances.",topic:"Networking"},
+  {q:"MIME stands for:",opts:["Multi Internet Mail Extensions","Multipurpose Integrated Mail Extensions","Multimedia Internet Mail Encoding","Multipurpose Internet Mail Extensions"],ans:3,expl:"MIME = Multipurpose Internet Mail Extensions. It extends the format of email to support text in character sets other than ASCII, attachments, and multimedia.",topic:"Networking"},
+  {q:"A device that converts digital signals to analog (and vice versa) is a:",opts:["Router","Switch","NIC","Modem"],ans:3,expl:"A Modem (Modulator-Demodulator) converts digital signals from a computer to analog signals for transmission over telephone lines, and back to digital on the receiving end.",topic:"Hardware"},
+  {q:"HTML stands for:",opts:["HyperText Markup Layout","HighText Markup Language","HyperText Markup Language","Hyperlink Text Markup Language"],ans:2,expl:"HTML = HyperText Markup Language. It is the standard language used to create and structure content on web pages using elements represented by tags.",topic:"Internet"},
+  {q:"NIC stands for:",opts:["Network Information Card","National Interface Card","Network Internet Card","Network Interface Card"],ans:3,expl:"NIC = Network Interface Card. It is a hardware component that enables a computer to connect to a network, providing a physical interface.",topic:"Hardware"},
+  {q:"Which key moves the active cell to the previous field (left) in MS Access?",opts:["Ctrl + Tab","Alt + Tab","Tab","Shift + Tab"],ans:3,expl:"In MS Access, Shift + Tab moves the cursor/active cell to the previous field (to the left). Tab moves to the next field.",topic:"MS Access"},
+  {q:"To select all text in a document, use:",opts:["Ctrl + S","Ctrl + X","Ctrl + All","Ctrl + A"],ans:3,expl:"Ctrl + A selects all content in the current document, spreadsheet, or folder. It is a universal 'Select All' shortcut in Windows applications.",topic:"Shortcuts"},
+  {q:"Which tool copies only the formatting (not content) in MS Office?",opts:["Copy Paste","Paste Special","Format Painter","Clone Format"],ans:2,expl:"Format Painter (paintbrush icon in Home tab) copies formatting from one location and applies it to another without copying the actual content.",topic:"MS Word"},
+  {q:"The fastest way to navigate to cell A1 in MS Excel is:",opts:["Ctrl + End","Ctrl + A","Ctrl + Home","F5"],ans:2,expl:"Ctrl + Home instantly navigates to cell A1 (the beginning) of an Excel worksheet. Ctrl + End goes to the last used cell.",topic:"MS Excel"},
+  {q:"What is the maximum zoom percentage in MS PowerPoint?",opts:["200%","300%","500%","400%"],ans:3,expl:"The maximum zoom level in MS PowerPoint is 400%. The minimum is typically 10%. This allows for detailed editing of slide elements.",topic:"MS PowerPoint"},
+  {q:"BCC in email stands for:",opts:["Block Carbon Copy","Blind Copy Confirmation","Bulk Carbon Copy","Blind Carbon Copy"],ans:3,expl:"BCC = Blind Carbon Copy. Recipients added in BCC receive the email but their addresses are hidden from other recipients. Useful for privacy.",topic:"Internet"},
+  {q:"Which of the following is NOT a web browser?",opts:["Mozilla Firefox","Google Chrome","Dropbox","Microsoft Edge"],ans:2,expl:"Dropbox is a cloud storage and file synchronization service, not a web browser. Chrome, Firefox, and Edge are web browsers used to access the internet.",topic:"Internet"},
+  {q:"How do you insert a manual line break (new line without new paragraph) in MS Word?",opts:["Enter","Ctrl + Enter","Alt + Enter","Shift + Enter"],ans:3,expl:"Shift + Enter inserts a line break (soft return) that starts a new line without starting a new paragraph. Enter starts a new paragraph.",topic:"MS Word"},
+  {q:"Normalization in database design is used to:",opts:["Increase data storage","Speed up queries","Add more tables","Reduce data redundancy"],ans:3,expl:"Normalization is the process of organizing database tables to reduce data redundancy and improve data integrity through applying normal forms (1NF, 2NF, 3NF).",topic:"Database"},
+  {q:"POP3 stands for:",opts:["Post Office Protocol version 3","Personal Office Protocol 3","Post Organization Protocol 3","Protocol Office Protocol 3"],ans:0,expl:"POP3 = Post Office Protocol version 3. It is used to retrieve email from a mail server to a local client. Once downloaded, emails may be deleted from the server.",topic:"Networking"},
+  {q:"Which function key is used to check spelling and grammar in MS Word?",opts:["F5","F9","F7","F3"],ans:2,expl:"F7 opens the Spelling and Grammar checker in MS Word and other Office applications. It reviews the document for spelling errors and grammatical issues.",topic:"Shortcuts"},
+  {q:"Which view in PowerPoint is used to design and edit individual slides?",opts:["Slide Sorter View","Outline View","Reading View","Normal View"],ans:3,expl:"Normal View in PowerPoint is the main editing view showing the current slide in the center with a panel of slide thumbnails on the left for navigation.",topic:"MS PowerPoint"},
+  {q:"To freeze the top row in MS Excel:",opts:["View → Freeze Panes → Freeze First Column","Data → Freeze → Top Row","View → Freeze Panes → Freeze Top Row","Home → Freeze → Top Row"],ans:2,expl:"In MS Excel: View tab → Window group → Freeze Panes → Freeze Top Row. This keeps the first row visible while scrolling down.",topic:"MS Excel"},
+  {q:"A process used by retailers to study trends from large data sets is:",opts:["Data Warehousing","Data Backup","Data Mining","Data Entry"],ans:2,expl:"Data Mining is the process of discovering patterns, correlations, and trends from large data sets. Retailers use it to analyze purchasing behavior and predict trends.",topic:"Database"},
+  {q:"One nibble is equal to:",opts:["1 bit","8 bits","2 bits","4 bits"],ans:3,expl:"A Nibble consists of 4 bits, which is half a byte. One nibble can represent a single hexadecimal digit (0-9, A-F).",topic:"Fundamentals"},
+  {q:"Which generation of computers first used microprocessors (integrated circuits on a single chip)?",opts:["Third Generation","Second Generation","Fifth Generation","Fourth Generation"],ans:3,expl:"Fourth Generation computers (1971-present) used microprocessors (LSI/VLSI chips). Intel 4004 (1971) was the first microprocessor. Third generation used ICs.",topic:"History"},
+  {q:"Loading the operating system into RAM when the computer is started is called:",opts:["Formatting","Compiling","Processing","Booting"],ans:3,expl:"Booting is the process of loading the operating system into main memory (RAM) when a computer is powered on. BIOS initiates the boot process.",topic:"OS"},
+  {q:"EEPROM stands for:",opts:["Electronic Erasable Programmable Read Only Memory","Electrically Encrypted Programmable Read Only Memory","Electrically Erasable Permanent Read Only Memory","Electrically Erasable Programmable Read Only Memory"],ans:3,expl:"EEPROM = Electrically Erasable Programmable Read-Only Memory. It can be erased and reprogrammed electrically, byte by byte. Used for firmware storage.",topic:"Hardware"},
+  {q:"A single dot on a computer screen is called a:",opts:["Dot","Icon","Bit","Pixel"],ans:3,expl:"A Pixel (Picture Element) is the smallest single unit of a digital image or display screen. Screen resolution is measured in pixels (e.g., 1920×1080).",topic:"Hardware"},
+  {q:"The speed of a computer processor is measured in:",opts:["MHz only","Bytes","GHz (Gigahertz)","MIPS"],ans:2,expl:"Modern processor speed is measured in GHz (Gigahertz). 1 GHz = 1 billion clock cycles per second. Higher GHz generally means faster processing.",topic:"Hardware"},
+  {q:"Bluetooth is an example of which type of network?",opts:["LAN","WAN","MAN","PAN (Personal Area Network)"],ans:3,expl:"Bluetooth is a PAN (Personal Area Network) technology for short-range wireless communication (typically up to 10 meters) between devices.",topic:"Networking"},
+  {q:"The first page of a website is called the:",opts:["Landing Page","Index Page","Welcome Page","Home Page"],ans:3,expl:"The Home Page is the main or first page of a website, accessed via the root URL. It serves as the introductory page and navigation hub.",topic:"Internet"},
+  {q:"In Microsoft Word, the Thesaurus tool is used for:",opts:["Checking grammar","Counting words","Spell checking","Synonyms and Antonyms"],ans:3,expl:"The Thesaurus in MS Word is used to find synonyms (similar words) and antonyms (opposite words) to improve writing. Access via Review tab → Thesaurus.",topic:"MS Word"},
+  {q:"How can you break the current column and start a new column immediately in MS Word?",opts:["Alt + Enter","Ctrl + Enter","Shift + Enter","Ctrl + Shift + Enter"],ans:3,expl:"Ctrl + Shift + Enter inserts a column break in MS Word, ending the current column and moving text to the top of the next column in a multi-column layout.",topic:"MS Word"},
+  {q:"To remove a spreadsheet from a workbook in Excel, the correct sequence is:",opts:["File → Remove Sheet","Edit → Delete Sheet","Home → Delete Sheet","Right-click the sheet tab → Delete"],ans:3,expl:"To delete a worksheet: Right-click on the sheet tab at the bottom → Select Delete. This permanently removes the sheet and all its data.",topic:"MS Excel"},
+  {q:"What is represented by a small black square in the lower right corner of an active cell in Excel?",opts:["Cell Reference","Anchor Point","Cell Border","Fill Handle"],ans:3,expl:"The Fill Handle is the small black square at the bottom-right corner of the selected cell(s). Dragging it auto-fills data, series, or formulas.",topic:"MS Excel"},
+  {q:"When a row of data needs to be converted into a column in Excel, which function is used?",opts:["CONVERT","FLIP","VLOOKUP","Transpose"],ans:3,expl:"Transpose in Paste Special (or the TRANSPOSE function) converts rows to columns and vice versa. Use Ctrl+C, then Paste Special → Transpose.",topic:"MS Excel"},
+  {q:"Which command on the View menu in Excel allows you to hold rows and columns in place while scrolling?",opts:["Split","Lock Panes","Freeze Panes","Anchor Rows"],ans:2,expl:"Freeze Panes (View → Freeze Panes) keeps selected rows/columns visible while scrolling. Useful for keeping headers visible in large spreadsheets.",topic:"MS Excel"},
+  {q:"Which tool in Excel allows you to join cells and place the content in the center of the joined cell?",opts:["Cell Join","Center Align","Merge and Center","Combine Cells"],ans:2,expl:"Merge and Center (Home tab) joins selected cells into one larger cell and centers the content. Used for creating headings spanning multiple columns.",topic:"MS Excel"},
+  {q:"In MS Excel, long text can be broken down into multiple lines within a cell using:",opts:["Text Split","Auto Fit","Cell Expand","Wrap Text"],ans:3,expl:"Wrap Text (Home → Alignment → Wrap Text) allows long text to wrap onto multiple lines within a cell, adjusting the row height automatically.",topic:"MS Excel"},
+  {q:"Which mouse pointer indicates that you can move the content of a cell to another cell in Excel?",opts:["Crosshair (+)","Resize Arrow","I-beam","Four-headed Arrow (Move pointer)"],ans:3,expl:"The four-headed arrow (move pointer) appears when you hover over the border of a selected cell, indicating you can drag and move the cell content.",topic:"MS Excel"},
+  {q:"In PowerPoint, to preview a motion path effect applied to an object:",opts:["Click Play in Custom Animation task pane","Press F5","Double-click the object","Press Ctrl + P"],ans:0,expl:"To preview a motion path animation: Open Custom Animation task pane (Animations → Animation Pane) and click the Play button to see the effect preview.",topic:"MS PowerPoint"},
+  {q:"What is the menu command to recolor a picture on a PowerPoint slide?",opts:["Insert → Format Picture","Edit → Picture → Recolor","Format → Picture → Recolor","Tools → Image → Recolor"],ans:2,expl:"To recolor a picture in PowerPoint: Select the picture → Format tab (or right-click → Format Picture) → Recolor option to change color tones.",topic:"MS PowerPoint"},
+  {q:"Which feature in PowerPoint allows you to change the overall color scheme of a presentation?",opts:["Slide Layout","Design Themes","Color Scheme","Template"],ans:2,expl:"Color Scheme (or Theme Colors in newer versions) allows you to change the predefined set of colors used throughout the entire presentation consistently.",topic:"MS PowerPoint"},
+  {q:"To edit an already inserted Organization Chart in PowerPoint:",opts:["Right-click → Edit Chart","Press F2","Click once on the chart","Double-click the Organization Chart object"],ans:3,expl:"To edit an embedded Organization Chart in PowerPoint, double-click on it. This opens the chart editor, allowing you to modify the structure and text.",topic:"MS PowerPoint"},
+  {q:"How do you change the order of slides in a PowerPoint presentation?",opts:["Edit → Move Slide","Use Slide Properties","View → Rearrange","In Slide Sorter view, click and drag the slide"],ans:3,expl:"In Slide Sorter view (View → Slide Sorter), you can easily reorder slides by clicking and dragging them to the desired position.",topic:"MS PowerPoint"},
+  {q:"Which feature allows you to select more than one slide in Slide Sorter view in PowerPoint?",opts:["Shift + Click only","Alt + Click","Ctrl + Click each slide","Ctrl + A only"],ans:2,expl:"Hold Ctrl and click individual slides to select multiple non-consecutive slides in Slide Sorter view. Shift + Click selects a contiguous range.",topic:"MS PowerPoint"},
+  {q:"To create a relationship between two tables in MS Access, you should:",opts:["Use a Wizard","Use a Query","Create a Form","Drag the Primary Key to the Foreign Key in Relationships window"],ans:3,expl:"In Access: Database Tools → Relationships → Drag the Primary Key of one table to the corresponding Foreign Key field in another table to create a relationship.",topic:"MS Access"},
+  {q:"Which feature in MS Access defines a field to display specific characters (like * for passwords) instead of actual text?",opts:["Format Mask","Display Filter","Validation Rule","Input Mask"],ans:3,expl:"Input Mask in MS Access controls how data is entered into a field. It can display placeholder characters (like * or #) and enforce a specific entry format.",topic:"MS Access"},
+  {q:"What do cookies store on a user's computer?",opts:["Operating system files","Virus definitions","Program executables","Information about a user's web activity"],ans:3,expl:"Cookies are small text files stored on a user's computer by websites to remember information (preferences, login status, browsing history) for future visits.",topic:"Internet"},
+  {q:"Which tool is used to summarize and analyze data in a table in MS Access?",opts:["Form","Report","Macro","Query"],ans:3,expl:"A Query in MS Access is used to retrieve, filter, sort, calculate, and summarize data from one or more tables. It is the primary tool for data analysis.",topic:"MS Access"},
+  {q:"Where can you find the command to link two tables in a relationship in MS Access?",opts:["Create tab","Home tab","External Data tab","Database Tools tab"],ans:3,expl:"Relationships between tables in MS Access are managed via Database Tools tab → Relationships. Here you can view, add, or edit table relationships.",topic:"MS Access"},
+  {q:"In a web browser, the URL of the current page is displayed in the:",opts:["Menu Bar","Status Bar","Title Bar","Address Bar"],ans:3,expl:"The Address Bar (URL bar) at the top of a web browser displays the complete URL of the currently loaded web page and allows you to type new URLs.",topic:"Internet"},
+  {q:"A 'Server Error' message (like 500 Internal Server Error) on a browser usually indicates:",opts:["No internet connection","Browser crash","DNS failure","Script error or insufficient server permissions"],ans:3,expl:"A 500 Server Error indicates an internal problem with the web server, such as a script error, misconfiguration, or permission issue preventing the page from loading.",topic:"Internet"},
+  {q:"To convert a symbol into an AutoCorrect entry in MS Word:",opts:["Copy and paste it","Go to Insert → AutoText","Select the symbol and go to Tools → AutoCorrect → AutoCorrect","Use the Macro recorder"],ans:2,expl:"To add a symbol as AutoCorrect: Insert the symbol → Select it → Go to Insert/Tools → AutoCorrect (or File → Options → Proofing → AutoCorrect Options) → Add.",topic:"MS Word"},
+  {q:"Which command in Excel automatically formats cells to display numbers between 0 and 100 in red?",opts:["Data Validation","Format Cells → Color","Auto Format","Conditional Formatting"],ans:3,expl:"Conditional Formatting (Home → Conditional Formatting) automatically changes cell formatting (color, font, borders) based on specified rules or conditions.",topic:"MS Excel"},
+  {q:"How can you automatically fit the width of a column to its content in MS Excel?",opts:["Format → Column → AutoFit","Right-click → Auto Width","Drag the column border","Double-click the right border of the column header"],ans:3,expl:"Double-clicking the right border of a column header in Excel auto-fits the column width to match the widest content in that column.",topic:"MS Excel"},
+  {q:"Which tool enables you to add text to a slide without using a standard placeholder in PowerPoint?",opts:["Word Art","Text Box","Smart Art","Text Shape"],ans:1,expl:"A Text Box (Insert → Text Box) allows you to place and type text anywhere on a slide, independent of the standard title and content placeholders.",topic:"MS PowerPoint"},
+  {q:"At which port number does SNMP (Simple Network Management Protocol) operate?",opts:["25","80","161","443"],ans:2,expl:"SNMP operates on UDP port 161 for queries and port 162 for traps (notifications). It is used for network device monitoring and management.",topic:"Networking"},
+  {q:"Which shortcut key is used to select text character by character in the direction of the arrow key?",opts:["Alt + Arrow Key","Ctrl + Arrow Key","Shift + Arrow Key","Tab + Arrow Key"],ans:2,expl:"Shift + Arrow Keys extends the selection character by character (or line by line for up/down arrows). Adding Ctrl selects word by word.",topic:"Shortcuts"},
+  {q:"What happens when you press Ctrl + X in MS Excel?",opts:["Closes Excel","Exits the cell","Deletes the cell","The selected cells are cut (marked with a moving border)"],ans:3,expl:"Ctrl + X cuts the selected cells in Excel, displaying a moving dashed border (marching ants). The content is moved to the Clipboard and removed when pasted.",topic:"MS Excel"},
+  {q:"To find specific information in an Excel list using criteria, which option is used?",opts:["View → Search","Home → Find","Format → Filter","Data → Filter (with Criteria)"],ans:3,expl:"Data → Filter in Excel allows filtering a list to show only rows that meet specific criteria, hiding rows that don't match.",topic:"MS Excel"},
+  {q:"What is the key difference between Slide Design and AutoContent Wizard in PowerPoint?",opts:["No difference","AutoContent Wizard is faster","Slide Design is only for colors","Slide Design provides formatting; AutoContent Wizard provides sample content"],ans:3,expl:"Slide Design provides formatting templates (themes, colors, fonts). AutoContent Wizard provides ready-made content outlines for specific presentation types.",topic:"MS PowerPoint"},
+  {q:"Which option creates a new slideshow using existing slides but possibly in a different order?",opts:["Duplicate Show","Slide Copy","Custom Slide Show","Reorder Slides"],ans:2,expl:"Custom Slide Show (Slide Show → Custom Slide Show) allows you to create a subset of slides from an existing presentation, arranged in any order.",topic:"MS PowerPoint"},
+  {q:"The Lookup Wizard in MS Access is used to:",opts:["Search for records","Create lookup tables","Sort data","Select a value from another table or from a fixed list"],ans:3,expl:"The Lookup Wizard creates a dropdown list for a field, allowing users to select values from another table or from a fixed list of values you define.",topic:"MS Access"},
+  {q:"A form that displays data records on one half and a data entry format on the other half is called:",opts:["Datasheet Form","Modal Form","Tabbed Form","Split Form"],ans:3,expl:"A Split Form in MS Access simultaneously displays data in both a Form view and a Datasheet view, allowing you to see the list and edit a record at the same time.",topic:"MS Access"},
+  {q:"What separates the username from the domain name in an email address?",opts:["Dot (.)","At symbol (@)","Hash (#)","Underscore (_)"],ans:1,expl:"The @ (at) symbol separates the username from the domain in an email address. Format: username@domain.com (e.g., user@gmail.com).",topic:"Internet"},
+  {q:"Which view in MS Access is used to modify the structure (fields, data types) of a table?",opts:["Datasheet View","Layout View","Form View","Design View"],ans:3,expl:"Design View in MS Access allows you to modify the structure of a table: add/remove fields, change data types, set primary keys, and add field properties.",topic:"MS Access"},
+  {q:"Which key combination zooms to show the full content of an active cell in MS Access?",opts:["F2","Alt + F4","Ctrl + F4","Shift + F2"],ans:3,expl:"Shift + F2 opens the Zoom box in MS Access, which shows the full content of the current field in a larger, easier-to-read window.",topic:"MS Access"},
+  {q:"Files that consist of pre-defined styles that can be easily reused are called:",opts:["Archives","Libraries","Macros","Templates"],ans:3,expl:"Templates are files with predefined layouts, styles, and formatting that serve as a starting point for creating new documents, reducing setup time.",topic:"Fundamentals"},
+  {q:"How do you update/recalculate all formula values in 'Manual Calculation' mode in Excel?",opts:["Ctrl + Enter","F5","Shift + F9","F9"],ans:3,expl:"F9 recalculates all formulas in all worksheets in Manual calculation mode. Shift + F9 recalculates only the current worksheet.",topic:"MS Excel"},
+  {q:"Which shortcut key selects/highlights the entire column in MS Excel?",opts:["Shift + Space","Alt + Space","Tab + Space","Ctrl + Space"],ans:3,expl:"Ctrl + Space selects the entire column of the current active cell. Shift + Space selects the entire row.",topic:"MS Excel"},
+  {q:"To display Key Tips (keyboard shortcuts for ribbon commands) using the keyboard in MS Office, press:",opts:["Ctrl","F10","Tab","ALT"],ans:3,expl:"Pressing Alt in MS Office applications displays Key Tips — letters and numbers overlaid on ribbon commands that you can press to activate that command.",topic:"Shortcuts"},
+  {q:"Which menu is used to change the typeface (font) of text in a document?",opts:["Edit Menu","View Menu","Insert Menu","Format Menu (Home tab in newer versions)"],ans:3,expl:"In MS Word, font changes are made via the Home tab (Font group) in newer versions, or via Format → Font in older versions.",topic:"MS Word"},
+  {q:"Which feature inserts clipboard content as plain text without any formatting?",opts:["Copy","Normal Paste","Quick Paste","Paste Special"],ans:3,expl:"Paste Special (Ctrl + Alt + V or Home → Paste → Paste Special) allows pasting content with options like 'Unformatted Text' to strip all formatting.",topic:"MS Office"},
+  {q:"Switching between Portrait and Landscape page orientation is done in:",opts:["File → Options","Insert → Page","View → Layout","Page Setup"],ans:3,expl:"Page orientation is changed via Page Setup (Layout tab → Orientation in Word, or File → Page Setup). You can choose Portrait or Landscape.",topic:"MS Word"},
+  {q:"What symbol is used before a number to make it treated as text (label) in MS Excel?",opts:["Double quote (\")","Hash (#)","Asterisk (*)","Apostrophe (')"],ans:3,expl:"Typing an apostrophe (') before a number in Excel converts it to a text label, preventing it from being treated as a numeric value. It's hidden but keeps the cell as text.",topic:"MS Excel"},
+  {q:"Which function in MS Excel returns the remainder after dividing one number by another?",opts:["REMAIN()","REM()","DIV()","MOD()"],ans:3,expl:"MOD(number, divisor) returns the remainder after dividing. Example: =MOD(10,3) returns 1, because 10 ÷ 3 = 3 remainder 1.",topic:"MS Excel"},
+  {q:"What is the default text alignment in Microsoft Word?",opts:["Justified","Right Align","Center Align","Left Align"],ans:3,expl:"Text in MS Word is left-aligned by default, meaning text aligns to the left margin with a ragged right edge. Justified aligns to both margins.",topic:"MS Word"},
+  {q:"In MS Access Design View, how do you create a Primary Key for a field?",opts:["Right-click → Primary Key","Press Ctrl + K","Use the Format menu","Click the Primary Key button in the Design ribbon"],ans:3,expl:"In Access Design View: Select the field → Click the Primary Key button (key icon) in the Design ribbon. The key icon appears in the row selector.",topic:"MS Access"},
+  {q:"A secondary recipient of an email (who receives a courtesy copy) is entered in which field?",opts:["BCC","Reply-To","To","CC (Carbon Copy)"],ans:3,expl:"The CC (Carbon Copy) field is for secondary recipients who receive a copy of the email. All recipients can see the CC list. BCC hides recipients.",topic:"Internet"},
+  {q:"Areas or words on a webpage that, when clicked, link to another page or location are called:",opts:["Anchors","Bookmarks","Tags","Hyperlinks"],ans:3,expl:"Hyperlinks (or links) are clickable text or images on a webpage that navigate to another page, file, or location when clicked. They are the basis of web navigation.",topic:"Internet"},
+  {q:"Which protocol is used for transmitting email across the internet between servers?",opts:["IMAP","POP3","HTTP","SMTP"],ans:3,expl:"SMTP (Simple Mail Transfer Protocol) is the standard protocol for sending email between mail servers. POP3 and IMAP are used to receive email at the client.",topic:"Networking"},
+  {q:"Hard disk drives are considered what type of storage?",opts:["Volatile storage","Cache storage","Primary storage","Non-volatile storage"],ans:3,expl:"Hard disk drives are non-volatile secondary storage — they retain data permanently even when the computer is powered off, unlike RAM which loses data.",topic:"Storage"},
+  {q:"What is a web browser?",opts:["A server application","An email client","A database system","An interface program used to access sites on the World Wide Web"],ans:3,expl:"A web browser is a software application for accessing information on the World Wide Web. Examples: Chrome, Firefox, Edge, Safari.",topic:"Internet"},
+  {q:"What do you type in the 'Run' dialog box to open MS PowerPoint?",opts:["powerpoint","msppt","pptx","powerpnt"],ans:3,expl:"Type 'powerpnt' in the Run dialog box (Win + R) to directly open Microsoft PowerPoint. Similarly, 'winword' opens Word, 'excel' opens Excel.",topic:"MS PowerPoint"},
+  {q:"Which data type in MS Access can store images or other binary data (like files)?",opts:["Memo","Large Text","Attachment","OLE Object"],ans:3,expl:"OLE Object data type in Access stores objects created in other programs (images, documents, spreadsheets) embedded within the Access database.",topic:"MS Access"},
+  {q:"Which email feature marks specific senders as trusted so their emails bypass spam filters?",opts:["Blocked Senders","Priority Mail","Whitelist","Safe Senders List"],ans:3,expl:"Safe Senders List (in Outlook and other email clients) marks specific email addresses/domains as trusted, ensuring their emails are always delivered to inbox.",topic:"Internet"},
+  {q:"IMAP stands for:",opts:["Integrated Mail Access Protocol","Internal Mail Access Protocol","Internet Mail Application Protocol","Internet Message Access Protocol"],ans:3,expl:"IMAP = Internet Message Access Protocol. Unlike POP3, IMAP stores emails on the server and syncs them across multiple devices, keeping emails accessible everywhere.",topic:"Networking"},
+  {q:"What is the purpose of the 'Out of Office' feature in email?",opts:["To delete emails when absent","To sort incoming emails","To block emails from senders","To send automatic replies to incoming emails when you are away"],ans:3,expl:"Out of Office (Auto-Reply) sends an automatic response to incoming emails when you are unavailable, informing senders of your absence and return date.",topic:"Internet"},
+  {q:"Which email feature allows you to 'recall' a message that has already been sent?",opts:["Message Forwarding","Message Resend","Message Archive","Recall Message"],ans:3,expl:"Recall Message (in Outlook) attempts to retrieve an email already sent to another Outlook user if they haven't read it yet. It may not always succeed.",topic:"Internet"},
+  {q:"Which protocol retrieves email from a mail server and downloads it to the local client?",opts:["SMTP","IMAP","HTTP","POP3"],ans:3,expl:"POP3 (Post Office Protocol 3) downloads emails from the server to the local client and typically deletes them from the server. Port 110 (or 995 for SSL).",topic:"Networking"},
+  {q:"In MS Word, what does the Show/Hide (¶) button display?",opts:["Hidden text only","Comments and Track Changes","Images and graphics","Non-printing characters like spaces, paragraph marks, and tabs"],ans:3,expl:"The ¶ (Show/Hide) button (Ctrl+*) makes non-printing characters visible: paragraph marks (¶), spaces (dots), tabs (→), page breaks, and other formatting marks.",topic:"MS Word"},
+  {q:"Which view in MS Word is used primarily for entering and editing text efficiently?",opts:["Web Layout View","Print Layout View","Outline View","Draft View"],ans:3,expl:"Draft View (previously called Normal View) is designed for fast text entry and editing. It hides page boundaries, headers, footers, and some formatting.",topic:"MS Word"},
+  {q:"How can you format a cell in Excel to display numbers in currency format with two decimal places?",opts:["Data → Format → Currency","Edit → Number Format","Home → Currency → 2 Decimals","Format Cells → Number → Currency"],ans:3,expl:"Right-click on cell → Format Cells (or Ctrl+1) → Number tab → Currency → Set Decimal places to 2. This displays numbers as currency.",topic:"MS Excel"},
+  {q:"What is the purpose of 'What-If Analysis' in MS Excel?",opts:["To find errors in formulas","To protect cells from editing","To import external data","To analyze multiple scenarios and see how changes affect results"],ans:3,expl:"What-If Analysis (Data → What-If Analysis) includes Scenario Manager, Goal Seek, and Data Tables to explore how changes in values affect formula results.",topic:"MS Excel"},
+  {q:"In PowerPoint's Presenter View, what can the presenter see on their screen?",opts:["Only the current slide","Only the audience notes","A blank screen","Speaker notes, current slide, next slide, and timer"],ans:3,expl:"Presenter View shows the speaker: the current slide, speaker notes, the next slide preview, a timer, and slide thumbnails — while the audience sees only the full-screen slide.",topic:"MS PowerPoint"},
+  {q:"Which feature in PowerPoint allows you to create a custom slide layout for all presentations?",opts:["Design View","Slide Wizard","Template Designer","Slide Master"],ans:3,expl:"Slide Master (View → Slide Master) controls the overall design and layout for all slides. Changes to Slide Master apply consistently throughout the presentation.",topic:"MS PowerPoint"},
+  {q:"How can you protect an Excel worksheet from being edited by others?",opts:["File → Encrypt","Data → Restrict","Home → Lock","Review → Protect Sheet"],ans:3,expl:"Protect Sheet (Review → Protect Sheet) allows you to set a password and specify what users can and cannot do in the worksheet, preventing unauthorized edits.",topic:"MS Excel"},
+  {q:"Which option in MS Word allows you to quickly insert a Table of Contents based on heading styles?",opts:["Insert → Table","Home → Styles → TOC","View → Document Map","References → Table of Contents"],ans:3,expl:"References → Table of Contents automatically generates a Table of Contents from text formatted with Heading styles (Heading 1, 2, 3, etc.).",topic:"MS Word"},
+  {q:"Which of the following is NOT a valid type of page/section break in MS Word?",opts:["Column Break","Continuous Break","Section Break (Next Page)","Text Break"],ans:3,expl:"'Text Break' is not a valid break type in MS Word. Valid break types include: Page Break, Column Break, Section Breaks (Next Page, Continuous, Even, Odd Page).",topic:"MS Word"},
+  {q:"What is the purpose of the Handout Master in MS PowerPoint?",opts:["Controls the title slide design","Sets the background color","Controls the presenter notes layout","Controls how multiple slides appear when printed as handouts"],ans:3,expl:"Handout Master (View → Handout Master) controls the layout, formatting, and appearance of printed handouts, which can show 1-9 slides per page.",topic:"MS PowerPoint"},
+  {q:"Which feature in PowerPoint allows you to pick a color from an existing object and apply it to another?",opts:["Color Match","Format Painter","Color Picker","Eyedropper"],ans:3,expl:"The Eyedropper tool (in newer PowerPoint versions) allows you to sample a color from anywhere on the slide and apply that exact color to another object.",topic:"MS PowerPoint"},
+  {q:"Which PowerPoint setting allows you to configure options like 'Loop continuously' or 'Show without narration'?",opts:["Slide Properties","Presentation Settings","Animation Options","Set Up Slide Show"],ans:3,expl:"Set Up Slide Show (Slide Show → Set Up Slide Show) provides options: loop continuously, show without narration, show without animation, and pen color settings.",topic:"MS PowerPoint"},
+  {q:"What is the purpose of the Report Wizard in MS Access?",opts:["Creates database queries","Imports external data","Exports data to Excel","Generates a formatted, printable report based on tables or queries"],ans:3,expl:"Report Wizard (Create → Report Wizard) guides you step-by-step in creating a formatted report from tables or queries, with grouping and sorting options.",topic:"MS Access"},
+  {q:"In MS Access, which shortcut key combination opens the Lookup field dropdown?",opts:["Ctrl + L","Alt + Down Arrow","Ctrl + F4","F4 or Alt + Down Arrow"],ans:3,expl:"F4 or Alt + Down Arrow opens the dropdown list for a Lookup field in Access. Ctrl + F4 closes the active window.",topic:"MS Access"},
+  {q:"Which shortcut key is used to delete the current record in an MS Access table?",opts:["Del","Ctrl + D","Shift + Del","Ctrl + - (Minus sign)"],ans:3,expl:"Ctrl + - (Minus sign) deletes the current record in MS Access. Pressing Delete removes selected text/data within a field, not the entire record.",topic:"MS Access"},
+  {q:"What type of query in MS Access prompts the user to enter criteria before running?",opts:["Action Query","Select Query","Crosstab Query","Parameter Query"],ans:3,expl:"A Parameter Query displays a dialog box prompting users to enter criteria (like a date range or name) each time the query runs. Useful for flexible reporting.",topic:"MS Access"},
+  {q:"What type of email attack involves sending fraudulent emails appearing to be from a reputable source to steal information?",opts:["Spamming","Spoofing","Vishing","Phishing"],ans:3,expl:"Phishing is a cybercrime where attackers send fraudulent emails appearing to be from trusted sources (banks, companies) to trick recipients into revealing sensitive information.",topic:"Security"},
+  {q:"What is the purpose of an Email Signature?",opts:["To encrypt the email","To identify the sender's IP","To mark the email as important","To automatically append contact info at the end of every email"],ans:3,expl:"An Email Signature is a personalized block of text (name, title, contact info, links) that is automatically appended to the end of outgoing emails.",topic:"Internet"},
+  {q:"Which email header field indicates the sender's email address?",opts:["Reply-To","Sender","Subject","From"],ans:3,expl:"The 'From' field in an email header contains the sender's email address. 'Reply-To' specifies where replies should go (may differ from From address).",topic:"Internet"},
+  {q:"The physical components of a computer system are collectively known as:",opts:["Firmware","Software","Netware","Hardware"],ans:3,expl:"Hardware refers to all physical components of a computer system (CPU, RAM, hard drive, monitor, keyboard, etc.). Software is the programs that run on hardware.",topic:"Fundamentals"},
+  {q:"Which part of the CPU is responsible for performing calculations and logical operations?",opts:["Control Unit","Memory Unit","Bus","Arithmetic Logic Unit (ALU)"],ans:3,expl:"The ALU (Arithmetic Logic Unit) performs all arithmetic operations (add, subtract, multiply) and logical operations (AND, OR, NOT, compare) within the CPU.",topic:"Hardware"},
+  {q:"In Excel, the intersection of a row and a column is called a:",opts:["Range","Block","Field","Cell"],ans:3,expl:"A Cell is the basic unit of an Excel worksheet, formed at the intersection of a row and a column. Each cell has a unique address like A1, B5, etc.",topic:"MS Excel"},
+  {q:"Which keyboard shortcut is used to switch between open Excel workbook windows?",opts:["Alt + Tab","Ctrl + F6","Ctrl + W","Ctrl + Tab"],ans:3,expl:"Ctrl + Tab (or Ctrl + F6) switches between open workbook windows within MS Excel. Alt + Tab switches between different applications.",topic:"MS Excel"},
+  {q:"What is the Excel function used to add all values in the range A1 to A10?",opts:["=ADD(A1:A10)","=TOTAL(A1:A10)","=COUNT(A1:A10)","=SUM(A1:A10)"],ans:3,expl:"=SUM(A1:A10) adds all numeric values in cells A1 through A10. It is one of the most commonly used functions in MS Excel.",topic:"MS Excel"},
+  {q:"MS Access is a representation of which type of database?",opts:["Hierarchical Database","Object Database","Network Database","Relational Database"],ans:3,expl:"MS Access is a Relational Database Management System (RDBMS). It organizes data in related tables connected by common fields (keys).",topic:"Database"},
+  {q:"Which of the following is NOT an operating system?",opts:["macOS","Linux","Ubuntu","Oracle"],ans:3,expl:"Oracle is a Database Management System (DBMS), not an operating system. macOS, Linux, and Ubuntu (a Linux distribution) are all operating systems.",topic:"OS"},
+  {q:"What does B2C stand for in the context of E-commerce?",opts:["Business to Corporation","Browser to Consumer","Business to Computer","Business to Consumer"],ans:3,expl:"B2C = Business to Consumer. It refers to transactions where businesses sell products/services directly to individual consumers (e.g., Amazon, Flipkart).",topic:"Internet"},
+  {q:"Which generation of computers introduced the Microprocessor as its core component?",opts:["Third Generation","Second Generation","Fifth Generation","Fourth Generation"],ans:3,expl:"Fourth Generation computers (from 1971 onwards) are characterized by the use of microprocessors (VLSI chips). Intel's 4004 was the first commercial microprocessor.",topic:"History"},
+  {q:"What is the term for the standard keyboard layout used in most English-language countries today?",opts:["DVORAK","COLEMAK","AZERTY","QWERTY"],ans:3,expl:"QWERTY is the most widely used keyboard layout, named after the first six keys on the top letter row. It was designed for early typewriters to reduce jamming.",topic:"Hardware"},
+  {q:"What does the 'EE' in EEPROM stand for?",opts:["Electronic Erasable","Electrically Encrypted","Energy Efficient","Electrically Erasable"],ans:3,expl:"In EEPROM, EE = Electrically Erasable. EEPROM can be erased and reprogrammed using electrical signals, byte by byte, without being removed from the circuit.",topic:"Hardware"},
+  {q:"Where does Cache Memory operate (its position in memory hierarchy)?",opts:["Between RAM and Hard Disk","Inside the Hard Disk","Inside the GPU","Between the CPU and RAM"],ans:3,expl:"Cache Memory sits between the CPU and RAM in the memory hierarchy. It stores frequently used data/instructions so the CPU can access them faster than from RAM.",topic:"Memory"},
+  {q:"Which Excel feature allows you to display only the rows that meet specific criteria?",opts:["Data Validation","Sorting","Conditional Formatting","Filtering"],ans:3,expl:"Filtering (Data → Filter) shows only rows that meet specified criteria, temporarily hiding other rows. Useful for analyzing large datasets.",topic:"MS Excel"},
+  {q:"Which shortcut key starts a PowerPoint slideshow from the current slide?",opts:["F5","Ctrl + F5","Alt + F5","Shift + F5"],ans:3,expl:"Shift + F5 starts the presentation from the currently selected slide. F5 starts from the very first slide.",topic:"MS PowerPoint"},
+  {q:"A collection of interconnected computers that can share resources and communicate is called:",opts:["Database","Intranet","Server","Computer Network"],ans:3,expl:"A Computer Network is a set of computers and devices connected by communication links to share resources (files, printers, internet) and information.",topic:"Networking"},
+  {q:"Desktop and personal computers are also known as:",opts:["Minicomputers","Mainframes","Supercomputers","Micro-computers"],ans:3,expl:"Personal computers (PCs) and desktops are classified as Micro-computers because they use a microprocessor and are designed for individual use.",topic:"Fundamentals"},
+  {q:"In Internet Protocol, data is sent in the form of small chunks called:",opts:["Frames","Segments","Blocks","Packets"],ans:3,expl:"Data on the internet is broken into Packets for transmission. Each packet travels independently across the network and is reassembled at the destination.",topic:"Networking"},
+  {q:"The combination of multimedia and hyperlinks is referred to as:",opts:["Multimedia Link","Digital Media","Interactive Media","Hypermedia"],ans:3,expl:"Hypermedia extends hypertext to include graphics, audio, video, and links. It is an interconnected multimedia system allowing non-linear navigation.",topic:"Internet"},
+  {q:"Which function key is used to refresh/reload the active window or web page?",opts:["F2","F8","F7","F5"],ans:3,expl:"F5 is used to refresh/reload the current web page in browsers and to refresh Windows Explorer. In PowerPoint, F5 starts a slideshow from slide 1.",topic:"Shortcuts"},
+  {q:"In MS Word, which alignment provides a straight edge on both the left AND right sides of a paragraph?",opts:["Right Align","Center Align","Left Align","Justify"],ans:3,expl:"Justify (Ctrl + J) aligns text so both the left and right edges are straight/flush with the margins, by adding spaces between words if needed.",topic:"MS Word"},
+  {q:"What is the name of the process that allows a computer to run more than one application simultaneously?",opts:["Multithreading","Multiprocessing","Parallel Computing","Multitasking"],ans:3,expl:"Multitasking is the ability of an operating system to execute multiple processes/applications seemingly simultaneously by rapidly switching between them.",topic:"OS"},
+  {q:"Which part of the Windows Taskbar contains the 'Show Desktop' button and the system clock?",opts:["Start Menu Area","Quick Launch Toolbar","Task View","Notification Area (System Tray)"],ans:3,expl:"The Notification Area (System Tray) at the right end of the taskbar shows the clock, date, volume, network status, and other system icons.",topic:"OS"},
+  {q:"In MS Excel, what is the keyboard shortcut to insert a new worksheet?",opts:["Ctrl + N","Alt + F11","Ctrl + T","Shift + F11"],ans:3,expl:"Shift + F11 inserts a new worksheet in the current Excel workbook. You can also right-click a sheet tab and select 'Insert'.",topic:"MS Excel"},
+  {q:"Which tab in MS Word do you use to change page margins?",opts:["Home tab","View tab","Insert tab","Layout tab (Page Layout)"],ans:3,expl:"Page margins are set in the Layout tab (called Page Layout in older versions) → Margins. You can select preset margins or use Custom Margins.",topic:"MS Word"},
+  {q:"What is the shortcut key to open the 'Print' dialog box?",opts:["Ctrl + S","F5","Ctrl + Alt + P","Ctrl + P"],ans:3,expl:"Ctrl + P opens the Print dialog box (or Print pane in newer Office versions) allowing you to configure and send the document to a printer.",topic:"Shortcuts"},
+  {q:"Which protocol is primarily used when browsing websites on the internet?",opts:["FTP","SMTP","DNS","HTTP / HTTPS"],ans:3,expl:"HTTP (HyperText Transfer Protocol) and its secure version HTTPS are the protocols used for transmitting web pages from servers to browsers.",topic:"Internet"},
+  {q:"What is the name of the vertical blinking line that shows where your next typed character will appear?",opts:["Mouse Pointer","Insertion Point (Cursor)","Text Marker","Caret"],ans:1,expl:"The Insertion Point (also called Cursor) is the vertical blinking line in a text field or document that indicates where the next typed character will be placed.",topic:"Fundamentals"},
+  {q:"Which component is known as the 'brain' of the computer?",opts:["RAM","ALU","Motherboard","CPU (Central Processing Unit)"],ans:3,expl:"The CPU (Central Processing Unit) is called the brain of the computer because it processes all instructions, performs calculations, and manages all operations.",topic:"Hardware"},
+  {q:"What type of software is MS Windows?",opts:["Application Software","Utility Software","Programming Software","Operating System"],ans:3,expl:"MS Windows is an Operating System — system software that manages computer hardware and software resources and provides common services for programs.",topic:"OS"},
+  {q:"In MS Excel, which function finds the largest value in a given range?",opts:["=LARGE()","=TOP()","=HIGH()","=MAX()"],ans:3,expl:"=MAX(range) returns the maximum (largest) value in a range. Example: =MAX(A1:A10) returns the highest number in cells A1 through A10.",topic:"MS Excel"},
+  {q:"Which storage device uses a laser beam to read and write data?",opts:["Hard Disk Drive","Magnetic Tape","Flash Drive","Optical Disc (CD/DVD)"],ans:3,expl:"Optical discs (CD, DVD, Blu-ray) use laser beams to read and write data. The laser reads the pattern of pits and lands on the disc surface.",topic:"Storage"},
+  {q:"Which network topology connects all devices to a single central cable (backbone)?",opts:["Ring Topology","Star Topology","Mesh Topology","Bus Topology"],ans:3,expl:"Bus Topology connects all devices to a single communication line (backbone cable). Data travels in both directions along the cable. Simple but a single point of failure.",topic:"Networking"},
+  {q:"In MS Access, which field property ensures that a field cannot be left empty when entering a record?",opts:["Primary Key","Validation Rule","Default Value","Required (set to Yes)"],ans:3,expl:"Setting the Required property to 'Yes' for a field in Access Design View forces users to enter a value in that field; they cannot leave it blank.",topic:"MS Access"},
+  {q:"Which shortcut key is used to close the active window or program?",opts:["Ctrl + F4","Ctrl + W","Ctrl + Q","Alt + F4"],ans:3,expl:"Alt + F4 closes the currently active application window or program. Ctrl + F4 closes the active document window within an application.",topic:"Shortcuts"},
+  {q:"What does the term 'Download' mean in computing?",opts:["Copying files to CD","Printing a document","Sending data to a server","Receiving/transferring data from a remote system to a local system"],ans:3,expl:"Downloading is the process of receiving/copying data (files, media, software) from a remote server or internet to your local device.",topic:"Internet"},
+  {q:"What does the term 'Upload' mean in computing?",opts:["Increasing RAM speed","Refreshing a webpage","Copying to USB drive","Sending/transferring data from a local system to a remote server"],ans:3,expl:"Uploading is the process of sending/transferring data (files, photos, documents) from your local device to a remote server or internet location.",topic:"Internet"},
+  {q:"Which device is used to input handwritten signatures or drawings into a computer?",opts:["Light Pen","Mouse","Joystick","Stylus / Graphics Tablet"],ans:3,expl:"A Graphics Tablet (digitizer) with a stylus allows users to input handwritten signatures, drawings, and sketches directly into a computer as digital data.",topic:"Hardware"},
+  {q:"What is the default font used in newer versions of MS Word (2007 and later)?",opts:["Times New Roman","Arial","Cambria","Calibri"],ans:3,expl:"Calibri (Body) at 11pt is the default font in MS Word 2007 and later versions. Before 2007, Times New Roman at 12pt was the default.",topic:"MS Word"},
+  {q:"What is the shortcut key to open a new blank document in MS Word?",opts:["Ctrl + O","Ctrl + W","Ctrl + D","Ctrl + N"],ans:3,expl:"Ctrl + N opens a new blank document in MS Word and most other Windows applications. Ctrl + O opens an existing file.",topic:"Shortcuts"},
+  {q:"Which Excel function counts only the cells that contain numbers in a range?",opts:["=COUNTA()","=COUNTIF()","=COUNTBLANK()","=COUNT()"],ans:3,expl:"=COUNT(range) counts only cells that contain numeric values. =COUNTA counts all non-empty cells. =COUNTBLANK counts empty cells.",topic:"MS Excel"},
+  {q:"What is the maximum number of rows supported in an MS Excel 2007+ worksheet?",opts:["65,536","524,288","2,097,152","1,048,576"],ans:3,expl:"MS Excel 2007 and later supports 1,048,576 rows (2^20) per worksheet. Earlier versions (Excel 2003 and before) supported only 65,536 rows.",topic:"MS Excel"},
+  {q:"What is the maximum number of columns supported in an MS Excel 2007+ worksheet?",opts:["256 (IV)","1,024","8,192","16,384 (XFD)"],ans:3,expl:"MS Excel 2007+ supports 16,384 columns (2^14), labeled up to column XFD. Earlier versions supported only 256 columns (up to column IV).",topic:"MS Excel"},
+  {q:"Which shortcut key is used to 'Select All' items in a folder or all text in a document?",opts:["Ctrl + S","Ctrl + All","Ctrl + E","Ctrl + A"],ans:3,expl:"Ctrl + A is the 'Select All' shortcut, selecting all text in a document, all files in a folder, or all items in a list depending on context.",topic:"Shortcuts"},
+  {q:"What does 'WWW' stand for?",opts:["Wide World Web","World Wide Wave","World Web Wide","World Wide Web"],ans:3,expl:"WWW = World Wide Web. It is an information system where documents and resources are connected via hyperlinks and accessed via the internet using web browsers.",topic:"Internet"},
+  {q:"Who is known as the father of the modern computer?",opts:["Alan Turing","John von Neumann","Bill Gates","Charles Babbage"],ans:3,expl:"Charles Babbage is known as the Father of the Computer for designing the Analytical Engine, a mechanical general-purpose computer in the 1830s.",topic:"History"},
+  {q:"What is the term for a program that can replicate itself and spread from one computer to another?",opts:["Worm","Trojan","Spyware","Virus"],ans:3,expl:"A Computer Virus is malicious software that can replicate itself by inserting copies into other programs or files. It spreads when infected files are shared.",topic:"Security"},
+  {q:"In MS Word, what is the keyboard shortcut to insert a Page Break?",opts:["Ctrl + Shift + P","Alt + Enter","Shift + Enter","Ctrl + Enter"],ans:3,expl:"Ctrl + Enter inserts a manual Page Break in MS Word, forcing subsequent content to start at the top of the next page.",topic:"MS Word"},
+  {q:"Which toolbar in MS Office provides quick access to frequently used commands like Save, Undo, and Redo?",opts:["Status Bar","Formatting Toolbar","Ribbon Toolbar","Quick Access Toolbar"],ans:3,expl:"The Quick Access Toolbar (QAT) at the top-left of Office applications provides one-click access to frequently used commands. It can be customized.",topic:"MS Office"},
+  {q:"What is the primary function of an Output device?",opts:["To store data permanently","To process data","To receive input from users","To display or produce processed data for the user"],ans:3,expl:"Output devices display or produce the results of computer processing. Examples: Monitor (visual output), Printer (hard copy), Speaker (audio output).",topic:"Hardware"},
+  {q:"Which key allows you to cancel an in-progress operation or close a dialog box?",opts:["Delete","Enter","Backspace","Esc"],ans:3,expl:"The Escape (Esc) key cancels ongoing operations, closes dialog boxes without saving, stops running processes, and exits full-screen modes.",topic:"Shortcuts"},
+  {q:"In Excel, what do you call a collection of two or more worksheets in the same file?",opts:["Workbook","Database","Spreadsheet File","Worksheet Group"],ans:0,expl:"A Workbook is an Excel file that contains one or more worksheets (tabs). By default, a new workbook has one sheet, but you can add more.",topic:"MS Excel"},
+  {q:"Which protocol is used to translate a domain name (like google.com) into an IP address?",opts:["DHCP","HTTP","FTP","DNS"],ans:3,expl:"DNS (Domain Name System) translates human-readable domain names into numeric IP addresses. Example: 'google.com' resolves to '142.250.X.X'.",topic:"Networking"},
+  {q:"What is the name of the horizontal bar at the very bottom of the Windows screen?",opts:["Start Bar","Status Bar","Menu Bar","Taskbar"],ans:3,expl:"The Taskbar is the bar at the bottom of the Windows screen containing the Start button, pinned apps, open window buttons, and the Notification Area.",topic:"OS"},
+  {q:"In MS Word, which feature automatically corrects common typing mistakes as you type?",opts:["Spell Check","Grammar Check","AutoText","AutoCorrect"],ans:3,expl:"AutoCorrect automatically fixes common misspellings, typos, and grammatical errors as you type. It can be customized in File → Options → Proofing.",topic:"MS Word"},
+  {q:"What is the shortcut key to switch between open tabs in a web browser?",opts:["Alt + Tab","Ctrl + N","Ctrl + W","Ctrl + Tab"],ans:3,expl:"Ctrl + Tab cycles through open tabs in a web browser (moving forward). Ctrl + Shift + Tab goes backward. Alt + Tab switches between applications.",topic:"Shortcuts"},
+  {q:"Which hardware device is used to produce hard copies (physical printed output) of documents?",opts:["Scanner","Plotter","Monitor","Printer"],ans:3,expl:"A Printer is an output device that produces hard copies (physical prints) of digital documents, images, and text on paper.",topic:"Hardware"},
+  {q:"What does the term 'GUI' stand for?",opts:["General Utility Interface","Graphical Upload Interface","Global User Interface","Graphical User Interface"],ans:3,expl:"GUI = Graphical User Interface. It is a visual interface using icons, buttons, and menus (instead of text commands) to interact with a computer. Windows, macOS use GUI.",topic:"OS"},
+  {q:"Which unit inside the CPU performs all mathematical additions and subtractions?",opts:["Control Unit","Memory Unit","Register","ALU (Arithmetic Logic Unit)"],ans:3,expl:"The ALU (Arithmetic Logic Unit) is the part of the CPU that performs arithmetic (add, subtract, multiply, divide) and logic (AND, OR, NOT) operations.",topic:"Hardware"},
+  {q:"What is the primary purpose of a Modem in internet connectivity?",opts:["To block viruses","To amplify network signals","To connect to printers","To modulate/demodulate signals for internet communication over phone lines"],ans:3,expl:"A Modem (Modulator-Demodulator) converts digital data from a computer to analog signals for transmission and converts incoming analog signals back to digital.",topic:"Hardware"},
+  {q:"Which type of memory is used to store data permanently even without power?",opts:["Cache Memory","ROM","RAM","Secondary Storage (Hard Disk/SSD)"],ans:3,expl:"Secondary Storage devices (Hard Disks, SSDs, optical discs) store data permanently without needing power. RAM and Cache are volatile (data lost without power).",topic:"Storage"},
+  {q:"In MS PowerPoint, which tab is used to add 'Transitions' between slides?",opts:["Animations tab","Design tab","Insert tab","Transitions tab"],ans:3,expl:"The Transitions tab in PowerPoint contains all slide transition effects (Fade, Wipe, Dissolve, etc.) and timing options for moving between slides.",topic:"MS PowerPoint"},
+  {q:"Which shortcut key is used to Center Align text in MS Word?",opts:["Ctrl + A","Ctrl + R","Ctrl + J","Ctrl + E"],ans:3,expl:"Ctrl + E centers text in MS Word. Ctrl + L = Left Align, Ctrl + R = Right Align, Ctrl + J = Justify.",topic:"Shortcuts"},
+  {q:"Which shortcut key is used to Left Align text in MS Word?",opts:["Ctrl + E","Ctrl + J","Ctrl + R","Ctrl + L"],ans:3,expl:"Ctrl + L applies left alignment to the selected paragraph in MS Word. Ctrl + E = Center, Ctrl + R = Right, Ctrl + J = Justify.",topic:"Shortcuts"},
+  {q:"Which shortcut key is used to Right Align text in MS Word?",opts:["Ctrl + L","Ctrl + E","Ctrl + J","Ctrl + R"],ans:3,expl:"Ctrl + R applies right alignment to the selected paragraph in MS Word. Ctrl + L = Left, Ctrl + E = Center, Ctrl + J = Justify.",topic:"Shortcuts"},
+  {q:"What is the term for a single page in a MS PowerPoint presentation?",opts:["Frame","Scene","Sheet","Slide"],ans:3,expl:"A Slide is the individual page unit in a PowerPoint presentation. A complete presentation is made up of one or more slides.",topic:"MS PowerPoint"},
+  {q:"What is the shortcut key to apply Bold formatting to selected text?",opts:["Ctrl + U","Ctrl + I","Ctrl + Alt + B","Ctrl + B"],ans:3,expl:"Ctrl + B applies or removes Bold formatting from selected text. Ctrl + I = Italic, Ctrl + U = Underline.",topic:"Shortcuts"},
+  {q:"What is the shortcut key to apply Italic formatting to selected text?",opts:["Ctrl + B","Ctrl + U","Ctrl + L","Ctrl + I"],ans:3,expl:"Ctrl + I applies or removes Italic formatting from selected text. Ctrl + B = Bold, Ctrl + U = Underline.",topic:"Shortcuts"},
+  {q:"What is the shortcut key to apply Underline formatting to selected text?",opts:["Ctrl + B","Ctrl + I","Ctrl + S","Ctrl + U"],ans:3,expl:"Ctrl + U applies or removes Underline formatting from selected text. Ctrl + B = Bold, Ctrl + I = Italic.",topic:"Shortcuts"},
+  {q:"What is the primary purpose of a Screen Saver?",opts:["To clean the screen","To speed up processing","To save electricity","Originally to prevent phosphor burn-in; now used for privacy/aesthetics"],ans:3,expl:"Screen Savers were originally designed to prevent phosphor burn-in on CRT monitors. Today they are used for security (locking the screen) and aesthetic purposes.",topic:"OS"},
+  {q:"To save an existing document with a new name or in a different location, you should use:",opts:["Ctrl + S (Save)","File → Export","File → Save","File → Save As"],ans:3,expl:"'Save As' (F12 or File → Save As) allows you to save the current document with a new name, in a different format, or in a different folder.",topic:"MS Office"},
+  {q:"Moving the mouse pointer over a cell in Excel to see a note/comment is used to view a:",opts:["Tooltip","Formula","Data Label","Cell Comment"],ans:3,expl:"Cell Comments (or Notes) appear as a small pop-up when you hover over a cell marked with a red triangle in the corner. They provide additional information.",topic:"MS Excel"},
+  {q:"Which command in PowerPoint instantly brings you to the first slide of the presentation?",opts:["Ctrl + 1","Home","Ctrl + F","Ctrl + Home"],ans:3,expl:"During a slideshow in PowerPoint, pressing Ctrl + Home jumps to the first slide. In Normal view, Ctrl + Home also goes to the beginning.",topic:"MS PowerPoint"},
+  {q:"What is the default page orientation for a MS PowerPoint slide?",opts:["Portrait (vertical)","Square","Custom","Landscape (horizontal)"],ans:3,expl:"PowerPoint slides default to Landscape orientation (wider than tall, 10\" × 7.5\" or 13.33\" × 7.5\" for widescreen) to suit presentation displays.",topic:"MS PowerPoint"},
+  {q:"A red wavy underline under a word in MS Word indicates:",opts:["A formatting error","A grammatical error","A suggested replacement","A spelling error"],ans:3,expl:"A red wavy underline in Word indicates a spelling error. A green/blue wavy underline indicates a grammatical or writing suggestion.",topic:"MS Word"},
+  {q:"To switch from one open Word document to another, use the shortcut:",opts:["Alt + Tab","Ctrl + Tab","Ctrl + F6","Ctrl + Shift + F6"],ans:2,expl:"Ctrl + F6 (or Ctrl + Shift + F6 to go backward) switches between open document windows within MS Word. Alt + Tab switches between all open applications.",topic:"MS Word"},
+  {q:"Which DOS command is used to delete a directory (folder)?",opts:["DEL","MKDIR","RMDIR or RD","FORMAT"],ans:2,expl:"RD (Remove Directory) or RMDIR is the DOS command to delete a directory. DEL deletes files. MKDIR (MD) creates directories. Adding /S removes non-empty directories.",topic:"OS"},
+  {q:"Which type of computer network covers a large geographical area like a country or continent?",opts:["LAN","PAN","MAN","WAN (Wide Area Network)"],ans:3,expl:"WAN (Wide Area Network) covers large geographical areas — cities, countries, or even continents. The internet is the world's largest WAN.",topic:"Networking"},
+  {q:"What is the term for software that secretly records user activity and sends data to third parties?",opts:["Ransomware","Virus","Adware","Spyware"],ans:3,expl:"Spyware is malicious software that secretly monitors and collects information about a user's activities without their knowledge, transmitting it to a third party.",topic:"Security"},
+  {q:"Which of the following is an example of an Input device?",opts:["Printer","Monitor","Speaker","Scanner"],ans:3,expl:"A Scanner is an input device that reads physical documents/images and converts them into digital format for the computer. Printers, monitors, and speakers are output devices.",topic:"Hardware"},
+  {q:"VGA stands for:",opts:["Video Graphical Adapter","Virtual Graphics Array","Video Graphics Array","Visual Graphics Adapter"],ans:2,expl:"VGA = Video Graphics Array. It is a video display standard developed by IBM in 1987. VGA connectors (D-sub 15-pin) were used to connect monitors to computers.",topic:"Hardware"},
+  {q:"Which shortcut key is used to save the current document?",opts:["Ctrl + A","Ctrl + N","Ctrl + P","Ctrl + S"],ans:3,expl:"Ctrl + S saves the current document in MS Word, Excel, PowerPoint, and most other Windows applications. The first save will prompt for a file name.",topic:"Shortcuts"},
+  {q:"What type of memory retains its content even when the computer is turned off?",opts:["RAM","Cache","DRAM","ROM"],ans:3,expl:"ROM (Read-Only Memory) is non-volatile — it retains its content without power. It stores the BIOS/firmware. RAM, Cache, and DRAM are volatile.",topic:"Memory"},
+  {q:"Which generation of computers used vacuum tubes?",opts:["Second Generation","Third Generation","Fourth Generation","First Generation"],ans:3,expl:"First Generation computers (1940s-1950s) used vacuum tubes for circuitry and magnetic drums for memory. Examples: ENIAC, UNIVAC.",topic:"History"},
+  {q:"Which of the following is a programming language?",opts:["HTTP","HDMI","HTML","Java"],ans:3,expl:"Java is a high-level, object-oriented programming language. HTTP and HTML are web protocols/markup languages. HDMI is an audio/video interface standard.",topic:"Programming"},
+  {q:"What does the abbreviation 'AI' stand for in computing?",opts:["Analog Intelligence","Automated Interface","Advanced Integration","Artificial Intelligence"],ans:3,expl:"AI = Artificial Intelligence. It refers to the simulation of human intelligence processes by computer systems, including learning, reasoning, and problem-solving.",topic:"Fundamentals"},
+  {q:"Which of the following is used to measure the speed of a printer?",opts:["MHz","GHz","DPI","PPM (Pages Per Minute)"],ans:3,expl:"Printer speed is measured in PPM (Pages Per Minute) — the number of pages a printer can print in one minute. DPI measures print resolution.",topic:"Hardware"},
+  {q:"What does the term 'Booting' refer to?",opts:["Shutting down the computer","Formatting the hard drive","Installing software","The process of starting a computer and loading the OS"],ans:3,expl:"Booting is the process of starting a computer and loading the operating system into RAM. Cold boot = starting from off. Warm boot = restarting while on.",topic:"OS"},
+  {q:"Which component connects all hardware components of a computer together?",opts:["CPU","RAM","Power Supply","Motherboard"],ans:3,expl:"The Motherboard is the main circuit board that connects all components (CPU, RAM, storage, expansion cards) and facilitates communication between them.",topic:"Hardware"},
+  {q:"What is the process of converting a program written in high-level language to machine language called?",opts:["Assembling","Linking","Interpreting","Compiling"],ans:3,expl:"Compiling is the process of translating an entire high-level language program (like C++) into machine language using a Compiler. Interpreting translates line by line.",topic:"Programming"},
+  {q:"Which protocol is used to synchronize time across computers in a network?",opts:["SNMP","DNS","NTP (Network Time Protocol)","DHCP"],ans:2,expl:"NTP (Network Time Protocol) is used to synchronize the clocks of computers over a network, ensuring accurate timekeeping across all devices.",topic:"Networking"},
+  {q:"What is 'Cloud Computing'?",opts:["Computing on aircraft","Networking using wireless only","Storage using CDs","Delivering computing services (storage, servers, software) over the internet"],ans:3,expl:"Cloud Computing delivers IT resources (storage, servers, databases, networking, software) over the internet on a pay-as-you-use basis. Examples: AWS, Google Cloud, Azure.",topic:"Internet"},
+  {q:"Which of the following is an example of system software?",opts:["MS Word","VLC Media Player","Adobe Photoshop","Device Drivers"],ans:3,expl:"Device Drivers are system software that allow the OS to communicate with hardware devices. MS Word, VLC, and Photoshop are application software.",topic:"OS"},
+  {q:"In MS Word, Ctrl + Home does what?",opts:["Opens a new document","Creates a header","Applies Home style","Moves cursor to the beginning of the document"],ans:3,expl:"Ctrl + Home moves the cursor to the very beginning (first character) of the document. Ctrl + End moves to the end.",topic:"Shortcuts"},
+  {q:"What is the binary equivalent of the decimal number 10?",opts:["1100","0101","0111","1010"],ans:3,expl:"Decimal 10 = Binary 1010. (1×8 + 0×4 + 1×2 + 0×1 = 8+0+2+0 = 10). Binary uses base 2 with only digits 0 and 1.",topic:"Fundamentals"},
+  {q:"Which shortcut key is used to Redo (reverse an Undo) in Windows?",opts:["Ctrl + Z","Ctrl + R","Ctrl + S","Ctrl + Y"],ans:3,expl:"Ctrl + Y is the Redo shortcut in most Windows applications, reversing the last Undo action. Ctrl + Z is for Undo.",topic:"Shortcuts"},
+  {q:"What type of virus infects the boot sector of a storage device?",opts:["File Virus","Macro Virus","Polymorphic Virus","Boot Sector Virus"],ans:3,expl:"A Boot Sector Virus infects the Master Boot Record (MBR) of storage devices, loading itself into memory during startup before the OS loads.",topic:"Security"},
+  {q:"Which key is pressed to move from one field to the next in a form?",opts:["Enter","Shift","Space","Tab"],ans:3,expl:"The Tab key moves the cursor from one field to the next in forms (web, Access, Word). Shift + Tab moves to the previous field.",topic:"Shortcuts"},
+  {q:"What is the full form of ISP?",opts:["International System Protocol","Internal System Provider","Internet Software Program","Internet Service Provider"],ans:3,expl:"ISP = Internet Service Provider. It is a company that provides internet access to individuals and organizations (e.g., BSNL, Airtel, Jio).",topic:"Internet"},
+  {q:"Which of the following is NOT an output device?",opts:["Printer","Speaker","Projector","Keyboard"],ans:3,expl:"A Keyboard is an Input device, not an output device. Printers, Speakers, and Projectors are all output devices that produce results from processing.",topic:"Hardware"},
+  {q:"What does 'LAN' stand for?",opts:["Large Area Network","Linked Area Network","Local Access Network","Local Area Network"],ans:3,expl:"LAN = Local Area Network. It connects computers and devices within a limited area (office, school, home). It offers high speed and low cost.",topic:"Networking"},
+  {q:"Which of the following is used to provide wireless internet access to multiple devices?",opts:["Switch","Hub","Bridge","Wi-Fi Router"],ans:3,expl:"A Wi-Fi Router provides wireless internet access to multiple devices simultaneously by transmitting and receiving radio waves on Wi-Fi frequencies.",topic:"Networking"},
+  {q:"What is a Trojan Horse in computer security?",opts:["A type of firewall","A network protocol","An encryption method","Malware disguised as legitimate software"],ans:3,expl:"A Trojan Horse is malware that disguises itself as legitimate software to trick users into installing it. Unlike viruses, it cannot self-replicate.",topic:"Security"},
+  {q:"What does 'PDF' stand for?",opts:["Portable Data Format","Personal Document File","Printed Document File","Portable Document Format"],ans:3,expl:"PDF = Portable Document Format. Developed by Adobe, it preserves document formatting across all platforms and devices, making it ideal for sharing.",topic:"Fundamentals"},
+  {q:"Which of the following Excel functions is used to find the average of a range of cells?",opts:["=MEAN()","=MID()","=MEDIAN()","=AVERAGE()"],ans:3,expl:"=AVERAGE(range) calculates the arithmetic mean of values in a range. Example: =AVERAGE(A1:A10) adds all values and divides by the count.",topic:"MS Excel"},
+  {q:"What type of software allows you to create and manage spreadsheets?",opts:["Presentation Software","Word Processing Software","Database Software","Spreadsheet Software"],ans:3,expl:"Spreadsheet Software (like MS Excel, Google Sheets) allows users to organize data in rows and columns, perform calculations, and create charts.",topic:"Fundamentals"},
+  {q:"In Excel, which function is used to look up a value in the first column and return a value in the same row from a specified column?",opts:["HLOOKUP","MATCH","INDEX","VLOOKUP"],ans:3,expl:"VLOOKUP (Vertical Lookup) searches for a value in the first column of a table and returns a value in the same row from a specified column.",topic:"MS Excel"},
+  {q:"Which of the following is an example of a Secondary Storage device?",opts:["Cache","RAM","Register","SSD (Solid State Drive)"],ans:3,expl:"An SSD (Solid State Drive) is a secondary storage device that uses flash memory to store data permanently. RAM, Cache, and Registers are primary/internal memory.",topic:"Storage"},
+  {q:"What is the full form of HTTP?",opts:["HighText Transfer Protocol","Hybrid Text Transfer Protocol","Hyperlink Text Transfer Protocol","HyperText Transfer Protocol"],ans:3,expl:"HTTP = HyperText Transfer Protocol. It is the foundation of data communication on the World Wide Web, used to transfer web pages from servers to browsers.",topic:"Internet"},
+  {q:"Which of the following is used to prevent malicious software from entering a computer?",opts:["Debugger","Compiler","Defragmenter","Antivirus Software"],ans:3,expl:"Antivirus Software detects, prevents, and removes malicious software (viruses, malware, spyware) from a computer system.",topic:"Security"},
+  {q:"In MS PowerPoint, which tab contains the Slide Layout options?",opts:["Design tab","View tab","Insert tab","Home tab"],ans:3,expl:"Slide Layout options are in the Home tab → Slides group → Layout in PowerPoint. You can choose layouts like Title Slide, Title and Content, etc.",topic:"MS PowerPoint"},
+  {q:"What is a 'Firewall' in computer networking?",opts:["Hardware for faster internet","Software for video editing","A cooling system for servers","A system that monitors and controls network traffic to prevent unauthorized access"],ans:3,expl:"A Firewall is a security system (hardware or software) that monitors and controls incoming/outgoing network traffic based on security rules to block unauthorized access.",topic:"Security"},
+  {q:"Which of the following is the correct order of data hierarchy from smallest to largest?",opts:["Byte → Nibble → Bit → KB → MB","Nibble → Bit → Byte → KB → MB","KB → MB → Bit → Byte → Nibble","Bit → Nibble → Byte → KB → MB"],ans:3,expl:"Data hierarchy: Bit (1 digit) → Nibble (4 bits) → Byte (8 bits) → KB (1024 bytes) → MB (1024 KB) → GB (1024 MB) → TB (1024 GB).",topic:"Fundamentals"},
+  {q:"What does 'ROM' stand for?",opts:["Readable Output Memory","Random Output Memory","Read Only Media","Read Only Memory"],ans:3,expl:"ROM = Read Only Memory. It is non-volatile memory that stores permanent data (like BIOS). The data is written during manufacture and cannot be easily changed.",topic:"Memory"},
+  {q:"Which of the following keys is used to delete text to the right of the cursor?",opts:["Backspace","End","Home","Delete"],ans:3,expl:"The Delete key removes the character to the RIGHT of the cursor. Backspace removes the character to the LEFT of the cursor.",topic:"Shortcuts"},
+  {q:"What is the shortcut key to open Task Manager in Windows?",opts:["Ctrl + Shift + T","Ctrl + Alt + Del (then select Task Manager)","Alt + F4","Ctrl + Shift + Esc"],ans:3,expl:"Ctrl + Shift + Esc directly opens Task Manager. Ctrl + Alt + Del opens a security screen where you can select Task Manager.",topic:"Shortcuts"},
+  {q:"Which of the following is NOT a search engine?",opts:["Google","Bing","DuckDuckGo","YouTube (primarily)"],ans:3,expl:"YouTube is primarily a video streaming platform, not a search engine (though it has search functionality). Google, Bing, and DuckDuckGo are dedicated search engines.",topic:"Internet"},
+  {q:"In MS Excel, the $ symbol in a cell reference (like $A$1) indicates:",opts:["A currency value","A password-protected cell","An error in the formula","An Absolute Cell Reference (does not change when copied)"],ans:3,expl:"$ in a cell reference makes it absolute — it doesn't change when the formula is copied. $A$1 locks both column and row. A$1 locks only the row.",topic:"MS Excel"},
+  {q:"Which of the following best describes an 'Operating System'?",opts:["A programming language","Antivirus software","A web browser","Software that manages computer hardware and software resources"],ans:3,expl:"An Operating System (OS) is system software that manages hardware resources, provides services for applications, and enables user interaction. Examples: Windows, Linux, macOS.",topic:"OS"},
+  {q:"What is 'RAM' used for in a computer?",opts:["Storing the operating system permanently","Permanent data storage","Connecting to the internet","Temporarily storing data and instructions currently being used by the CPU"],ans:3,expl:"RAM (Random Access Memory) is the computer's temporary working memory where active programs and data are stored for fast CPU access. Data is lost when power is off.",topic:"Memory"},
+];
+
+// ══════════════════════════════════════════
+// QUIZ ENGINE
+// ══════════════════════════════════════════
+let current = 0;
+let answers = new Array(questions.length).fill(-1);
+let answered = new Array(questions.length).fill(false);
+let timerInterval = null;
+let timeLeft = 3600; // 60 minutes
+let paletteOpen = false;
+
+function startQuiz(){
+  document.getElementById('infoPage').style.display='none';
+  document.getElementById('quizPage').style.display='block';
+  buildPalette();
+  renderQuestion();
+  startTimer();
+}
+
+function startTimer(){
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    updateTimerDisplay();
+    if(timeLeft <= 0){
+      clearInterval(timerInterval);
+      submitQuiz();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay(){
+  const m = Math.floor(timeLeft/60);
+  const s = timeLeft % 60;
+  const el = document.getElementById('timerDisplay');
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.className = 'timer-display';
+  if(timeLeft <= 300) el.classList.add('danger');
+  else if(timeLeft <= 600) el.classList.add('warn');
+}
+
+function renderQuestion(){
+  const q = questions[current];
+  document.getElementById('qNum').textContent = `Q ${current+1}`;
+  document.getElementById('qTopic').textContent = q.topic || 'Computer Awareness';
+  document.getElementById('qText').textContent = q.q;
+
+  // Options
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const labels = ['A','B','C','D'];
+  q.opts.forEach((opt, i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span class="opt-label">${labels[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i);
+
+    if(answered[current]){
+      btn.disabled = true;
+      if(i === q.ans) btn.classList.add('reveal-correct');
+      if(answers[current] === i && i !== q.ans) btn.classList.add('selected-wrong');
+      if(answers[current] === i && i === q.ans) btn.classList.remove('reveal-correct'), btn.classList.add('selected-correct');
+    }
+    grid.appendChild(btn);
+  });
+
+  // Explanation
+  const explBox = document.getElementById('explanationBox');
+  if(answered[current]){
+    explBox.style.display = 'block';
+    document.getElementById('explanationText').textContent = q.expl;
+  } else {
+    explBox.style.display = 'none';
+  }
+
+  // Progress
+  const pct = ((current+1)/questions.length*100).toFixed(1);
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressText').textContent = `Question ${current+1} of ${questions.length}`;
+  const att = answered.filter(Boolean).length;
+  document.getElementById('attemptedText').textContent = `Attempted: ${att}`;
+
+  // Scores
+  let correct=0, wrong=0;
+  answered.forEach((a,i)=>{ if(a){ if(answers[i]===questions[i].ans) correct++; else wrong++; }});
+  document.getElementById('scoreCorrect').textContent = correct;
+  document.getElementById('scoreWrong').textContent = wrong;
+  document.getElementById('scoreSkip').textContent = questions.length - att;
+  document.getElementById('scoreTotal').textContent = correct;
+
+  // Submit button on last question
+  document.getElementById('submitBtn').style.display = (current === questions.length-1) ? 'block' : 'none';
+
+  updatePalette();
+  updatePaletteCount();
+}
+
+function selectAnswer(i){
+  if(answered[current]) return;
+  answers[current] = i;
+  answered[current] = true;
+  renderQuestion();
+}
+
+function navigate(dir){
+  current = Math.max(0, Math.min(questions.length-1, current+dir));
+  renderQuestion();
+}
+
+function buildPalette(){
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  questions.forEach((_,i)=>{
+    const cell = document.createElement('div');
+    cell.className = 'p-cell';
+    cell.id = `pc-${i}`;
+    cell.textContent = i+1;
+    cell.onclick = () => { current=i; renderQuestion(); };
+    grid.appendChild(cell);
+  });
+}
+
+function updatePalette(){
+  questions.forEach((_,i)=>{
+    const cell = document.getElementById(`pc-${i}`);
+    if(!cell) return;
+    cell.className = 'p-cell';
+    if(i === current) cell.classList.add('p-current');
+    else if(answered[i]){
+      if(answers[i]===questions[i].ans) cell.classList.add('p-correct');
+      else cell.classList.add('p-wrong');
+    }
+  });
+}
+
+function updatePaletteCount(){
+  const att = answered.filter(Boolean).length;
+  document.getElementById('paletteCount').textContent = `${att}/${questions.length} Done`;
+  document.getElementById('paletteArrow').textContent = paletteOpen ? '▼' : '▲';
+}
+
+function togglePalette(){
+  paletteOpen = !paletteOpen;
+  const content = document.getElementById('paletteContent');
+  content.className = 'palette-content' + (paletteOpen ? ' open' : '');
+  document.getElementById('paletteArrow').textContent = paletteOpen ? '▼' : '▲';
+}
+
+function submitQuiz(){
+  clearInterval(timerInterval);
+  let correct=0, wrong=0, skip=0;
+  answered.forEach((a,i)=>{
+    if(!a) skip++;
+    else if(answers[i]===questions[i].ans) correct++;
+    else wrong++;
+  });
+
+  document.getElementById('quizPage').style.display='none';
+  const rp = document.getElementById('resultPage');
+  rp.style.display='flex';
+
+  const pct = Math.round(correct/questions.length*100);
+  let emoji='🏆', grade='EXCELLENT!', msg='';
+  if(pct>=80){emoji='🏆';grade='EXCELLENT!';msg='Outstanding performance! You are well-prepared for OSSC/OSSSC exams.';}
+  else if(pct>=60){emoji='🎯';grade='GOOD JOB!';msg='Good effort! Review the topics where you made mistakes and practice more.';}
+  else if(pct>=40){emoji='📚';grade='KEEP GOING!';msg='You need more practice. Focus on the topics you struggled with.';}
+  else{emoji='💪';grade='KEEP TRYING!';msg='Don\'t give up! Practice regularly and revisit the syllabus. Follow Classes and Information for study materials.';}
+
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultGrade').textContent = grade;
+  document.getElementById('resultScoreBig').textContent = `Your Score: ${correct}/${questions.length} (${pct}%)`;
+  document.getElementById('rCorrect').textContent = correct;
+  document.getElementById('rWrong').textContent = wrong;
+  document.getElementById('rSkip').textContent = skip;
+  document.getElementById('resultMsg').textContent = msg;
+}
+
+function retryQuiz(){
+  current = 0;
+  answers = new Array(questions.length).fill(-1);
+  answered = new Array(questions.length).fill(false);
+  timeLeft = 3600;
+  paletteOpen = false;
+  document.getElementById('resultPage').style.display='none';
+  document.getElementById('paletteContent').className='palette-content';
+  document.getElementById('quizPage').style.display='block';
+  buildPalette();
+  renderQuestion();
+  startTimer();
+}
+</script>
+</body>
+</html>
